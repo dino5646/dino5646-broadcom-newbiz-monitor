@@ -35,6 +35,7 @@ jobs:
           TZ: Asia/Seoul
         run: python src/main.py
       - name: 결과 커밋
+        if: ${{ !inputs.dry_run }}
         run: |
           git config user.name "newbiz-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -42,9 +43,11 @@ jobs:
           git commit -m "환경 변화 감지 $(TZ=Asia/Seoul date +%F)" || echo "변경 없음"
           git push
       - name: 검토용 이슈 생성
+        if: ${{ !inputs.dry_run }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          D=$(TZ=Asia/Seoul date +%F)
+          F=$(ls -t reports/*.md | head -1)
+          D=$(basename "$F" .md)
           gh label create review --color 176B68 2>/dev/null || true
-          gh issue create --title "[검토] 환경 변화 감지 $D" --body-file "reports/$D.md" --label review
+          gh issue create --title "[검토] 환경 변화 감지 $D" --body-file "$F" --label review
