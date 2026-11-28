@@ -16,7 +16,7 @@ from common import CONFIG, ROUNDS, load_json, last_round, save_json, today  # no
 from judge import judge_factor  # noqa: E402
 from llm import USAGE  # noqa: E402
 from propagate import propagate  # noqa: E402
-from report import publish  # noqa: E402
+from report import markdown, publish  # noqa: E402
 from verify import verify_factor  # noqa: E402
 
 
@@ -75,7 +75,14 @@ def main():
             "llm_calls": USAGE["calls"], "tokens_in": USAGE["input_tokens"], "tokens_out": USAGE["output_tokens"],
         },
     }
-    save_json(ROUNDS / f"{rdate}.json", rnd)
+    if rnd["mode"] == "dry-run":  # 시험 모드는 결과를 저장하지 않고 화면에만 출력
+        print(markdown(cfg, rnd))
+        return
+    path = ROUNDS / f"{rdate}.json"
+    if path.exists():  # 같은 날 두 번째 실행이면 기존 회차를 덮어쓰지 않는다
+        rdate = f"{rdate}-{len(list(ROUNDS.glob(rdate + '*.json'))) + 1}"
+        rnd["round_date"], path = rdate, ROUNDS / f"{rdate}.json"
+    save_json(path, rnd)
     md = publish(cfg, rnd)
     print(md)
 
