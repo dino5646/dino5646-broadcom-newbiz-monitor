@@ -146,8 +146,9 @@ def main():
         "ahp_spearman": spearman(to_rank(ai_median), {c: i + 1 for i, c in enumerate(ahp)}),
         "human": human_compare(cfg, w, ai_median),
     }
-    save_json(ROOT / "data" / "delphi" / f"{out['date']}.json", out)
-    save_json(ROOT / "docs" / "data" / "delphi_latest.json", out)
+    if not DRY_RUN:  # 시험 모드 결과는 저장하지 않는다
+        save_json(ROOT / "data" / "delphi" / f"{out['date']}.json", out)
+        save_json(ROOT / "docs" / "data" / "delphi_latest.json", out)
     print(f"[delphi] 최종 순위 {out['final_rank']} / AHP 순위 {ahp} / 순위상관 {out['ahp_spearman']}")
     if out["human"]:
         print(f"[delphi] 조원 평가와 순위상관 {out['human']['spearman']}, 1위 일치 {out['human']['same_top']}")
