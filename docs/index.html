@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신사업 환경 모니터</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+  :root { --bg:#FBFAF7; --ink:#172832; --sub:#5E6B70; --teal:#176B68; --terra:#C86B4A; --ochre:#B88328; --light:#E6F0ED; --grid:#DDE3E1; --card:#FFFFFF; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Pretendard, system-ui, sans-serif; line-height:1.5; }
+  main { max-width:1180px; margin:0 auto; padding:32px 16px 64px; }
+  .kicker { color:var(--teal); font-weight:700; font-size:14px; letter-spacing:.02em; }
+  h1 { font-size:30px; margin:4px 0 4px; }
+  .lead { color:var(--sub); margin:0 0 28px; }
+  h2 { font-size:18px; margin:32px 0 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; }
+  .stat { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:14px 16px; }
+  .stat b { display:block; font-size:26px; }
+  .stat span { color:var(--sub); font-size:13px; }
+  .scroll { overflow-x:auto; background:var(--card); border:1px solid var(--grid); border-radius:10px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { padding:9px 12px; border-bottom:1px solid var(--grid); text-align:left; vertical-align:top; }
+  th { color:var(--sub); font-weight:600; background:#F4F6F5; white-space:nowrap; }
+  td.c { text-align:center; white-space:nowrap; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:99px; font-size:12px; font-weight:600; white-space:nowrap; }
+  .반전 { background:#F6E3DB; color:var(--terra); } .강화 { background:var(--light); color:var(--teal); }
+  .약화 { background:#EEF0F1; color:var(--sub); } .신규 { background:#F5ECD8; color:var(--ochre); }
+  .보류 { background:#EEF0F1; color:var(--sub); border:1px dashed var(--sub); } .변화없음 { color:#B5BEC1; }
+  .v { font-size:12px; color:var(--sub); }
+  .cands { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; }
+  .cand { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:14px 16px; }
+  .cand h3 { margin:0 0 4px; font-size:16px; }
+  .cand .j { font-weight:700; }
+  .strategy { background:var(--light); border-radius:10px; padding:14px 18px; font-weight:600; color:var(--teal); }
+  select { font:inherit; padding:4px 8px; border-radius:6px; border:1px solid var(--grid); background:var(--card); }
+  ul.ev { margin:6px 0 0; padding-left:18px; font-size:13px; }
+  a { color:var(--teal); }
+  .muted { color:var(--sub); font-size:13px; }
+  svg text { font-family:Pretendard, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">기술경영 11조 · AI 도구</div>
+  <h1>신사업 환경 모니터: 브로드컴</h1>
+  <p class="lead" id="lead">PEST 요인의 변화를 매주 감지하고, SWOT · 신사업 후보 · AHP 순위까지 영향을 추적합니다.</p>
+
+  <div class="grid" id="stats"></div>
+
+  <h2>회차별 요인 변화</h2>
+  <div class="scroll"><table id="timeline"></table></div>
+
+  <h2>회차 상세 <select id="pick"></select></h2>
+  <div class="scroll"><table id="detail"></table></div>
+  <h2>전략 수정 방향</h2>
+  <div class="strategy" id="strategy"></div>
+
+  <h2>신사업 후보 현황</h2>
+  <div class="cands" id="cands"></div>
+
+  <h2>AI 델파이 수렴도</h2>
+  <div id="delphi" class="muted">델파이 결과가 아직 없습니다.</div>
+</main>
+<script>
+const J = p => fetch(p).then(r => r.ok ? r.json() : null).catch(() => null);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+Promise.all([J('data/baseline.json'), J('data/history.json'), J('data/delphi_latest.json')]).then(([cfg, hist, del]) => {
+  if (!cfg || !hist) { document.getElementById('lead').textContent = '데이터를 불러오지 못했습니다.'; return; }
+  const name = Object.fromEntries(cfg.pest.map(f => [f.id, f.name]));
+  const last = hist[hist.length - 1];
+  const m = hist.reduce((a, r) => { for (const k in r.metrics) a[k] = (a[k] || 0) + (r.metrics[k] || 0); return a; }, {});
+  document.getElementById('stats').innerHTML = [
+    [hist.length, '실행 회차'], [m.sources, '누적 출처'], [`${m.verified}/${m.verified + m.partial + m.unverified}`, '확인된 주장'],
+    [m.reversals, '방향 반전 감지'], [m.level_up_proposed, '영향도 변경 제안'], [m.held || 0, '근거 부족으로 보류']
+  ].map(([v, l]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+
+  const cell = f => f ? `<span class="chip ${f.change}">${f.change === '변화없음' ? '–' : f.change}</span>` : '<span class="v">미점검</span>';
+  document.getElementById('timeline').innerHTML =
+    `<tr><th>요인</th><th>기준 영향도</th>${hist.map(r => `<th class="c">${r.round_date.slice(5)}<br><span class="v">${r.mode}</span></th>`).join('')}</tr>` +
+    cfg.pest.map(f => `<tr><td>${f.id} ${esc(f.name)}</td><td class="c">${f.level}</td>${hist.map(r => `<td class="c">${cell(r.factors.find(x => x.id === f.id))}</td>`).join('')}</tr>`).join('');
+
+  const pick = document.getElementById('pick');
+  pick.innerHTML = hist.map((r, i) => `<option value="${i}">${r.round_date}</option>`).reverse().join('');
+  const show = i => {
+    const r = hist[i];
+    document.getElementById('detail').innerHTML = '<tr><th>요인</th><th>변화</th><th>영향도</th><th>검증</th><th>요약과 근거</th></tr>' +
+      r.factors.filter(f => f.change !== '변화없음').map(f => `<tr><td>${f.id} ${esc(name[f.id])}</td><td>${cell(f)} <span class="v">${esc(f.direction)}</span></td>
+        <td class="c">${f.level_before === f.level_after ? f.level_before : f.level_before + ' → <b>' + f.level_after + '</b>'}</td><td class="c">${f.verification}</td>
+        <td>${esc(f.summary)}<ul class="ev">${(f.evidence || []).map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a> <span class="v">${esc(e.domain)} ${esc(e.date)}</span></li>`).join('')}</ul></td></tr>`).join('');
+    document.getElementById('strategy').textContent = r.propagation?.strategy || '-';
+    const upd = Object.fromEntries((r.propagation?.candidates || []).map(c => [c.id, c]));
+    const col = { '우선 검토': 'var(--terra)', '조건부': 'var(--ochre)', '탐색': 'var(--teal)', '유보': 'var(--sub)' };
+    document.getElementById('cands').innerHTML = cfg.candidates.map(c => {
+      const u = upd[c.id], j = u?.after || c.judgment;
+      return `<div class="cand"><h3>${esc(c.name)}</h3><div class="j" style="color:${col[j] || 'inherit'}">${j}${u && u.before !== u.after ? ` <span class="v">(이전 ${u.before})</span>` : ''}</div>
+        <div class="muted">성장 ${c.growth} · 연결 ${c.link}</div><div style="font-size:13px;margin-top:6px">${esc(u?.note || c.evidence)}</div></div>`;
+    }).join('');
+  };
+  pick.onchange = () => show(+pick.value); show(hist.length - 1);
+
+  if (del) {
+    const W = 520, H = 200, P = 36, n = del.rounds.length;
+    const x = i => P + (n === 1 ? 0 : i * (W - 2 * P) / (n - 1)), y = v => H - P - v * (H - 2 * P);
+    const pts = del.rounds.map((r, i) => `${x(i)},${y(r.kendall_w ?? 0)}`).join(' ');
+    document.getElementById('delphi').innerHTML = `<div class="scroll" style="padding:12px 16px">
+      <svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="라운드별 Kendall W">
+        ${[0, .5, 1].map(v => `<line x1="${P}" x2="${W - P}" y1="${y(v)}" y2="${y(v)}" stroke="#DDE3E1"/><text x="${P - 8}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#5E6B70">${v}</text>`).join('')}
+        <polyline points="${pts}" fill="none" stroke="#176B68" stroke-width="2.5"/>
+        ${del.rounds.map((r, i) => `<circle cx="${x(i)}" cy="${y(r.kendall_w ?? 0)}" r="4" fill="#176B68"/><text x="${x(i)}" y="${H - 12}" font-size="11" text-anchor="middle" fill="#5E6B70">${r.round}라운드</text><text x="${x(i)}" y="${y(r.kendall_w ?? 0) - 10}" font-size="11" text-anchor="middle" fill="#172832">W=${r.kendall_w}</text>`).join('')}
+      </svg>
+      <p style="margin:4px 0 0">패널(${del.panel.join(' · ')}) 최종 순위 <b>${del.final_rank.join(' > ')}</b> · AHP 순위 ${del.ahp_rank.join(' > ')} · 순위상관 ${del.ahp_spearman}
+      ${del.human ? ` · 조원 평가와 순위상관 <b>${del.human.spearman}</b>, 1위 ${del.human.same_top ? '일치' : '불일치'}` : ''} <span class="v">(${del.date}, ${del.mode})</span></p></div>`;
+  }
+});
+</script>
+</body>
+</html>

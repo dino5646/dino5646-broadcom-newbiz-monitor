@@ -1,0 +1,77 @@
+{
+  "P4": [
+    {
+      "title": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
+      "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
+      "date": "2026-11-16",
+      "domain": "techcrunch.com",
+      "snippet": "sample"
+    },
+    {
+      "title": "Trump admin. unveils new rule to deny China's access to U.S. AI chips",
+      "url": "https://www.upi.com/Top_News/US/2026/11/17/AI-chip-restrictions-China-export/5701794902683",
+      "date": "2026-11-17",
+      "domain": "upi.com",
+      "snippet": "sample"
+    }
+  ],
+  "E1": [
+    {
+      "title": "Big Tech capex after Q3",
+      "url": "https://movertape.com/news/big-tech-capex-free-cash-flow-q3-2026",
+      "date": "2026-10-30",
+      "domain": "movertape.com",
+      "snippet": "sample"
+    }
+  ],
+  "E3": [
+    {
+      "title": "Wall Street banks, Blackstone line up $63 billion to finance Broadcom AI chips for Anthropic",
+      "url": "https://www.khaleejtimes.com/business/wall-street-banks-blackstone-line-up-63-billion-to-finance-broadcom-ai-chips-for-anthropic",
+      "date": "2026-10-27",
+      "domain": "khaleejtimes.com",
+      "snippet": "sample"
+    },
+    {
+      "title": "Bank of America, Blackstone, Citi and Morgan Stanley announce $63 billion financing structure",
+      "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america--blackstone--citi-and-morgan-stanley-announce-la.html",
+      "date": "2026-10-26",
+      "domain": "newsroom.bankofamerica.com",
+      "snippet": "sample"
+    },
+    {
+      "title": "Meta Increases Equity Offering Target to Almost $98 Billion",
+      "url": "https://news.bloombergtax.com/financial-accounting/meta-seeks-up-to-95-billion-in-equity-to-fund-ai-spending",
+      "date": "2026-10-27",
+      "domain": "news.bloombergtax.com",
+      "snippet": "sample"
+    }
+  ],
+  "E2": [
+    {
+      "title": "IEA Sees Data Center Boom Pushing Power Grids to the Limit",
+      "url": "https://www.energyconnects.com/news/utilities/2026/november/iea-sees-data-center-boom-pushing-power-grids-to-the-limit/",
+      "date": "2026-11-19",
+      "domain": "energyconnects.com",
+      "snippet": "sample"
+    }
+  ],
+  "T2": [
+    {
+      "title": "Broadcom to showcase AI networking and co-packaged optics at OCP Summit",
+      "url": "https://hpcwire.com/aiwire/2026/10/08/broadcom-to-showcase-ai-networking-and-co-packaged-optics-at-ocp-summit",
+      "date": "2026-10-08",
+      "domain": "hpcwire.com",
+      "snippet": "sample"
+    },
+    {
+      "title": "NVIDIA Co-Packaged Optics Goes Live at Lambda",
+      "url": "https://www.remio.ai/post/nvidia-co-packaged-optics-goes-live-at-lambda",
+      "date": "2026-11-18",
+      "domain": "remio.ai",
+      "snippet": "sample"
+    }
+  ],
+  "T3": [],
+  "P2": []
+}

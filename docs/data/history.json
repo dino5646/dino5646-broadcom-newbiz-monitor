@@ -1,0 +1,199 @@
+[
+  {
+    "round_date": "2026-11-28",
+    "since": "2026-11-08",
+    "mode": "manual",
+    "note": "1회차는 AI 보조 수동 실행(Claude 대화형). 자동화 이전 기준 회차.",
+    "factors": [
+      {
+        "id": "P4",
+        "change": "반전",
+        "direction": "완화 → 강화",
+        "level_before": "중",
+        "level_after": "중",
+        "level_change_proposed": false,
+        "summary": "미 상무부가 해외 데이터센터를 통한 중국의 원격 연산 접근까지 허가 대상으로 묶고, 말레이시아·싱가포르 등 5개국 수출에 허가 요건 추가(2026-11-16~17).",
+        "verification": "확인",
+        "evidence": [
+          {
+            "title": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
+            "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
+            "date": "2026-11-16",
+            "domain": "techcrunch.com"
+          },
+          {
+            "title": "Trump admin. unveils new rule to deny China's access to U.S. AI chips",
+            "url": "https://www.upi.com/Top_News/US/2026/11/17/AI-chip-restrictions-China-export/5701794902683",
+            "date": "2026-11-17",
+            "domain": "upi.com"
+          }
+        ]
+      },
+      {
+        "id": "E1",
+        "change": "강화",
+        "direction": "확대 지속",
+        "level_before": "상",
+        "level_after": "상",
+        "level_change_proposed": false,
+        "summary": "3분기 4사 설비투자 2,019억 달러(전년 대비 2.08배). 알파벳·아마존은 2027년 크게 증가 예고.",
+        "verification": "부분확인",
+        "evidence": [
+          {
+            "title": "Big Tech capex after Q3",
+            "url": "https://movertape.com/news/big-tech-capex-free-cash-flow-q3-2026",
+            "date": "2026-10-30",
+            "domain": "movertape.com"
+          }
+        ]
+      },
+      {
+        "id": "E3",
+        "change": "강화",
+        "direction": "브로드컴 직접 노출",
+        "level_before": "중",
+        "level_after": "상",
+        "level_change_proposed": true,
+        "summary": "메타 약 975억 달러 주식 발행 계획. 브로드컴이 앤트로픽용 칩 630억 달러 금융 구조에 잔존가치 보증 제공, 무디스는 반복 시 위험 증가 경고.",
+        "verification": "확인",
+        "evidence": [
+          {
+            "title": "Wall Street banks, Blackstone line up $63 billion to finance Broadcom AI chips for Anthropic",
+            "url": "https://www.khaleejtimes.com/business/wall-street-banks-blackstone-line-up-63-billion-to-finance-broadcom-ai-chips-for-anthropic",
+            "date": "2026-10-27",
+            "domain": "khaleejtimes.com"
+          },
+          {
+            "title": "Bank of America, Blackstone, Citi and Morgan Stanley announce $63 billion financing structure",
+            "url": "https://newsroom.bankofamerica.com/content/newsroom/press-releases/2026/10/bank-of-america--blackstone--citi-and-morgan-stanley-announce-la.html",
+            "date": "2026-10-26",
+            "domain": "newsroom.bankofamerica.com"
+          },
+          {
+            "title": "Meta Increases Equity Offering Target to Almost $98 Billion",
+            "url": "https://news.bloombergtax.com/financial-accounting/meta-seeks-up-to-95-billion-in-equity-to-fund-ai-spending",
+            "date": "2026-10-27",
+            "domain": "news.bloombergtax.com"
+          }
+        ]
+      },
+      {
+        "id": "E2",
+        "change": "강화",
+        "direction": "제약 심화",
+        "level_before": "상",
+        "level_after": "상",
+        "level_change_proposed": false,
+        "summary": "IEA 세계에너지전망: AI 전용 프로젝트 100개 미만이 약 50GW 필요(영국 최대 전력수요 수준).",
+        "verification": "확인",
+        "evidence": [
+          {
+            "title": "IEA Sees Data Center Boom Pushing Power Grids to the Limit",
+            "url": "https://www.energyconnects.com/news/utilities/2026/november/iea-sees-data-center-boom-pushing-power-grids-to-the-limit/",
+            "date": "2026-11-19",
+            "domain": "energyconnects.com"
+          }
+        ]
+      },
+      {
+        "id": "T2",
+        "change": "강화",
+        "direction": "CPO 상용화 가속",
+        "level_before": "상",
+        "level_after": "상",
+        "level_change_proposed": false,
+        "summary": "브로드컴 3세대 CPO(TH6-Davisson, 102.4T) OCP 시연. NVIDIA의 1만 GPU 이상 CPO 운영은 단일 블로그 출처로 미확인.",
+        "verification": "부분확인",
+        "evidence": [
+          {
+            "title": "Broadcom to showcase AI networking and co-packaged optics at OCP Summit",
+            "url": "https://hpcwire.com/aiwire/2026/10/08/broadcom-to-showcase-ai-networking-and-co-packaged-optics-at-ocp-summit",
+            "date": "2026-10-08",
+            "domain": "hpcwire.com"
+          },
+          {
+            "title": "NVIDIA Co-Packaged Optics Goes Live at Lambda",
+            "url": "https://www.remio.ai/post/nvidia-co-packaged-optics-goes-live-at-lambda",
+            "date": "2026-11-18",
+            "domain": "remio.ai"
+          }
+        ]
+      },
+      {
+        "id": "T3",
+        "change": "변화없음",
+        "direction": "",
+        "level_before": "상",
+        "level_after": "상",
+        "level_change_proposed": false,
+        "summary": "기준일 이후 신규 수치 확인 못 함.",
+        "verification": "해당없음",
+        "evidence": []
+      },
+      {
+        "id": "P2",
+        "change": "변화없음",
+        "direction": "",
+        "level_before": "중",
+        "level_after": "중",
+        "level_change_proposed": false,
+        "summary": "2026-09 보도 이후 후속 보도 없음.",
+        "verification": "해당없음",
+        "evidence": []
+      }
+    ],
+    "unchecked": [
+      "P1",
+      "P3",
+      "P5",
+      "E4",
+      "S1",
+      "S2",
+      "S3",
+      "T1",
+      "T4"
+    ],
+    "propagation": {
+      "swot": [
+        {
+          "id": "T2",
+          "note": "미중 규제 위협 강화(수출통제 반전)"
+        },
+        {
+          "id": "T4",
+          "note": "자금 위험이 브로드컴 자체 위험으로"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "C1",
+          "before": "우선 검토",
+          "after": "우선 검토",
+          "note": "유지. 경쟁사 상용화 가능성으로 검증 시점 앞당김 검토"
+        },
+        {
+          "id": "C4",
+          "before": "유보",
+          "after": "유보",
+          "note": "외부 수요 신호 강화 vs 특허 신호 없음 → 토의 안건"
+        }
+      ],
+      "ahp": [
+        {
+          "criterion": "risk",
+          "note": "위험 기준 가중치 재검토 (E3 상향)"
+        }
+      ],
+      "strategy": "CPO 우선 검토 유지. 금융 보증 노출 확대를 위험 평가에 반영하고, 동남아 데이터센터 수요 변화(수출통제)를 시장성 평가에 반영."
+    },
+    "metrics": {
+      "sources": 10,
+      "verified": 5,
+      "partial": 1,
+      "unverified": 1,
+      "reversals": 1,
+      "level_up_proposed": 1,
+      "strengthened": 4
+    }
+  }
+]

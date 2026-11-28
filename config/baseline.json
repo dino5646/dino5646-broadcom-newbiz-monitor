@@ -1,0 +1,74 @@
+{
+  "meta": {
+    "project": "Broadcom AI 인프라 신사업 발굴",
+    "company": "Broadcom",
+    "baseline_date": "2026-11-08",
+    "note": "기준선 = PEST 보고서(2026-11-08)와 1단계 특허분석 결론. 판정은 항상 이 기준선과 비교한다."
+  },
+  "pest": [
+    {"id": "P1", "cat": "P", "name": "대만 지정학·첨단 공정 집중", "level": "중", "state": "TSMC 첨단 공정 집중, 양안 긴장 상존",
+     "queries": ["Taiwan Strait semiconductor risk TSMC", "TSMC Arizona advanced node"], "links": {"swot": ["T1"], "candidates": ["C2"], "ahp": ["risk"]}},
+    {"id": "P2", "cat": "P", "name": "중국 반도체 자급화", "level": "중", "state": "중국, 국유 데이터센터의 브로드컴 스위치 사용 조사(2026-09 보도)",
+     "queries": ["China Broadcom switch state data center", "China semiconductor self-sufficiency AI networking"], "links": {"swot": ["T2"], "candidates": ["C1"], "ahp": ["risk", "market"]}},
+    {"id": "P3", "cat": "P", "name": "232조 반도체 관세", "level": "중", "state": "첨단 반도체 대상 25% 관세(좁은 범위)",
+     "queries": ["Section 232 semiconductor tariff"], "links": {"swot": ["T1"], "candidates": [], "ahp": ["risk"]}},
+    {"id": "P4", "cat": "P", "name": "대중 AI 칩 수출통제", "level": "중", "state": "완화 기조 (기준일 시점)",
+     "queries": ["AI chip export controls China rule", "Commerce Department AI chip export"], "links": {"swot": ["T2"], "candidates": ["C1", "C2"], "ahp": ["market", "risk"]}},
+    {"id": "P5", "cat": "P", "name": "미-대만 투자·무역 합의", "level": "중", "state": "합의 진행",
+     "queries": ["US Taiwan trade agreement semiconductors investment"], "links": {"swot": ["O1"], "candidates": [], "ahp": ["risk"]}},
+    {"id": "E1", "cat": "E", "name": "빅테크 AI 설비투자 확대", "level": "상", "state": "아마존 2026년 약 2,200억 달러",
+     "queries": ["hyperscaler capex guidance", "Microsoft Alphabet Meta Amazon capital expenditures AI"], "links": {"swot": ["O1"], "candidates": ["C1", "C2", "C3"], "ahp": ["market"]}},
+    {"id": "E2", "cat": "E", "name": "데이터센터 전력 공급 제약", "level": "상", "state": "485 → 950TWh (2025 → 2030, IEA)",
+     "queries": ["data center electricity demand grid IEA", "data center power shortage"], "links": {"swot": ["T3", "O2"], "candidates": ["C3", "C4"], "ahp": ["market", "feasibility"]}},
+    {"id": "E3", "cat": "E", "name": "AI 투자 자금 조달 위험", "level": "중", "state": "부채·지분 조달 증가 우려",
+     "queries": ["AI infrastructure financing debt", "Broadcom financing guarantee AI"], "links": {"swot": ["T4"], "candidates": ["C1", "C2"], "ahp": ["risk"]}},
+    {"id": "E4", "cat": "E", "name": "AI 투자 수익화 지연", "level": "중", "state": "투자 대비 매출 회수 논란",
+     "queries": ["AI monetization revenue return on investment hyperscaler"], "links": {"swot": ["T4"], "candidates": [], "ahp": ["market", "risk"]}},
+    {"id": "S1", "cat": "S", "name": "AI 업무 활용 확산", "level": "중", "state": "기업 88%가 정기 사용(설문)",
+     "queries": ["enterprise AI adoption survey"], "links": {"swot": ["O1"], "candidates": [], "ahp": ["market"]}},
+    {"id": "S2", "cat": "S", "name": "데이터센터 지역 반발", "level": "중", "state": "2026년 2분기 약 680억 달러 차단·지연",
+     "queries": ["data center local opposition blocked delayed"], "links": {"swot": ["T3"], "candidates": ["C3", "C4"], "ahp": ["feasibility"]}},
+    {"id": "S3", "cat": "S", "name": "반도체 인재 부족", "level": "하", "state": "설계·패키징 인력 부족",
+     "queries": ["semiconductor talent shortage engineers"], "links": {"swot": ["W1"], "candidates": ["C2"], "ahp": ["feasibility"]}},
+    {"id": "T1", "cat": "T", "name": "맞춤형 가속기(ASIC) 확산", "level": "상", "state": "ASIC AI 서버 비중 27.8% (2026 전망)",
+     "queries": ["custom AI ASIC XPU Broadcom", "ASIC AI server share TrendForce"], "links": {"swot": ["S1", "O1"], "candidates": ["C2"], "ahp": ["market", "fit"]}},
+    {"id": "T2", "cat": "T", "name": "이더넷·광 연결(CPO)", "level": "상", "state": "AI 스위치 매출 2/3 이상이 이더넷",
+     "queries": ["co-packaged optics CPO switch", "AI Ethernet switch market share", "Broadcom Tomahawk CPO"], "links": {"swot": ["S2", "O3"], "candidates": ["C1"], "ahp": ["market", "fit", "tech"]}},
+    {"id": "T3", "cat": "T", "name": "부품 공급 병목", "level": "상", "state": "DRAM 고정가 93~98% 상승 (2026 1분기)",
+     "queries": ["DRAM HBM contract price TrendForce", "CoWoS capacity shortage"], "links": {"swot": ["T1"], "candidates": ["C2"], "ahp": ["feasibility", "risk"]}},
+    {"id": "T4", "cat": "T", "name": "AI 수요의 추론 이동", "level": "중", "state": "학습 → 추론 비중 확대",
+     "queries": ["AI inference demand shift chips"], "links": {"swot": ["O1"], "candidates": ["C1", "C2"], "ahp": ["market"]}}
+  ],
+  "swot": [
+    {"id": "S1", "type": "S", "text": "맞춤형 가속기(XPU) 설계 역량과 대형 고객 확보"},
+    {"id": "S2", "type": "S", "text": "이더넷 스위치 칩 선도(Tomahawk·Jericho), CPO 제품 보유"},
+    {"id": "W1", "type": "W", "text": "인접 하드웨어 분야(패키징·광·냉각) 특허 순위 낮음"},
+    {"id": "O1", "type": "O", "text": "빅테크 설비투자와 ASIC 확산"},
+    {"id": "O2", "type": "O", "text": "전력·발열 제약을 푸는 기술 수요"},
+    {"id": "O3", "type": "O", "text": "광 연결의 CPO 전환"},
+    {"id": "T1", "type": "T", "text": "공급망 집중(대만)·부품 병목"},
+    {"id": "T2", "type": "T", "text": "미중 규제와 중국 자급화"},
+    {"id": "T3", "type": "T", "text": "전력·입지 제약으로 데이터센터 건설 지연"},
+    {"id": "T4", "type": "T", "text": "AI 투자 자금·수익성 위험"}
+  ],
+  "candidates": [
+    {"id": "C1", "name": "CPO 기반 광 연결", "judgment": "우선 검토", "growth": "강", "link": "강", "evidence": "CPO 출원 0→31건(2016~18→2022~24), 스위치·CPO 제품과 직결"},
+    {"id": "C2", "name": "칩렛·다이 간(D2D) 연결", "judgment": "조건부", "growth": "강", "link": "중", "evidence": "칩렛 키워드 25→217건, 3.5D XDSiP 보유, 가속기 사업과 겹침"},
+    {"id": "C3", "name": "데이터센터 액체 냉각", "judgment": "탐색", "growth": "강", "link": "약", "evidence": "냉각 분야 93→309건, 브로드컴 출원 없음"},
+    {"id": "C4", "name": "데이터센터 전력", "judgment": "유보", "growth": "약", "link": "약", "evidence": "전력 분야 71→64건"}
+  ],
+  "ahp": {
+    "note": "조의 AHP 결과로 교체할 것 (기준 가중치와 대안 점수)",
+    "criteria": {"market": 0.30, "fit": 0.25, "tech": 0.20, "feasibility": 0.15, "risk": 0.10},
+    "scores": {
+      "C1": {"market": 0.8, "fit": 0.9, "tech": 0.7, "feasibility": 0.6, "risk": 0.6},
+      "C2": {"market": 0.8, "fit": 0.6, "tech": 0.6, "feasibility": 0.5, "risk": 0.5},
+      "C3": {"market": 0.7, "fit": 0.3, "tech": 0.4, "feasibility": 0.5, "risk": 0.6},
+      "C4": {"market": 0.6, "fit": 0.2, "tech": 0.3, "feasibility": 0.4, "risk": 0.6}
+    }
+  },
+  "domains": {
+    "tier1": ["sec.gov", "broadcom.com", "investors.broadcom.com", "bis.doc.gov", "commerce.gov", "federalregister.gov", "iea.org", "whitehouse.gov", "ustr.gov", "trendforce.com", "nvidia.com", "newsroom.bankofamerica.com"],
+    "tier2": ["reuters.com", "bloomberg.com", "ft.com", "wsj.com", "cnbc.com", "techcrunch.com", "nikkei.com", "asia.nikkei.com", "theinformation.com", "datacenterdynamics.com", "servethehome.com", "hpcwire.com", "eetimes.com", "theregister.com", "digitimes.com", "yna.co.kr", "hankyung.com", "mk.co.kr", "chosun.com", "sedaily.com", "etnews.com", "thelec.kr"]
+  }
+}
