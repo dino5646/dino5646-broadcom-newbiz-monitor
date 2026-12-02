@@ -17,7 +17,11 @@ def google_news(query, since, lang="en"):
     hl, gl, ceid = ("ko", "KR", "KR:ko") if lang == "ko" else ("en-US", "US", "US:en")
     url = (f"https://news.google.com/rss/search?q={quote_plus(query + ' after:' + since)}"
            f"&hl={hl}&gl={gl}&ceid={ceid}")
-    feed = feedparser.parse(url, request_headers=UA)
+    try:  # feedparser 자체에는 시간 제한이 없어, requests로 받아서(20초 제한) 넘긴다
+        r = requests.get(url, headers=UA, timeout=20)
+        feed = feedparser.parse(r.content if r.ok else b"")
+    except requests.RequestException:
+        return []
     out = []
     for e in feed.entries[:15]:
         src = getattr(e, "source", {}) or {}
@@ -65,5 +69,5 @@ def collect(cfg, since):
                 seen.add(key)
                 uniq.append(it)
         result[f["id"]] = uniq[:20]
-        print(f"[collect] {f['id']} {f['name']}: {len(uniq)}건")
+        print(f"[collect] {f['id']} {f['name']}: {len(uniq)}건", flush=True)
     return result

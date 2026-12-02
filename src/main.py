@@ -53,7 +53,7 @@ def main():
             "verification": verification, "claims": claims,
             "evidence": list(ev.values()), "n_collected": len(its), "n_relevant": len(rel),
         })
-        print(f"[judge] {f['id']}: {change} / 검증 {verification}")
+        print(f"[judge] {f['id']}: {change} / 검증 {verification}", flush=True)
 
     prop = propagate(cfg, results)
     allc = [c for r in results for c in r["claims"]]

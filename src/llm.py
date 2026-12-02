@@ -42,28 +42,52 @@ def _throttle():
     _last_call[0] = time.time()
 
 
+_dead = set()  # 이번 실행에서 못 쓰는 모델(이름 오류·일일 한도 소진)
+
+
+def _retry_delay(r):
+    m = re.search(r'"retryDelay":\s*"(\d+)', r.text) or re.search(r"retry in ([\d.]+)s", r.text, re.I)
+    return min(60, float(m.group(1)) + 2) if m else 30
+
+
 def _gemini(system, user, max_tokens, temperature):
     headers = {"Authorization": f"Bearer {GEMINI_KEY}", "Content-Type": "application/json"}
-    for model in GEMINI_MODELS:
-        for attempt in range(5):
+    last = "응답 없음"
+    for model in [m for m in GEMINI_MODELS if m not in _dead]:
+        for attempt in range(3):
             _throttle()
             # 최신 Gemini는 내부 추론에도 토큰을 써서, 답이 잘리지 않게 한도를 넉넉히 준다
             body = {"model": model, "temperature": temperature, "max_tokens": max(4000, max_tokens * 3),
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]}
-            r = requests.post(GEMINI_URL, headers=headers, json=body, timeout=120)
-            if r.status_code == 429 or r.status_code >= 500:
-                time.sleep(20 * (attempt + 1))  # 한도 초과·일시 오류: 점점 길게 기다림
+            try:
+                r = requests.post(GEMINI_URL, headers=headers, json=body, timeout=90)
+            except requests.RequestException as e:
+                last = f"네트워크 오류 {e}"
+                print(f"[llm] {model} {last}", flush=True)
                 continue
-            if r.status_code in (400, 404) and "model" in r.text.lower():
-                break  # 이 모델 이름을 못 쓰면 다음 후보 모델로
-            r.raise_for_status()
-            data = r.json()
-            u = data.get("usage", {}) or {}
-            USAGE["model"] = model
-            USAGE["input_tokens"] += u.get("prompt_tokens", 0)
-            USAGE["output_tokens"] += u.get("completion_tokens", 0)
-            return data["choices"][0]["message"]["content"] or ""
-    raise RuntimeError(f"Gemini 호출 실패 (시도한 모델: {GEMINI_MODELS}). 마지막 응답: {r.status_code} {r.text[:300]}")
+            last = f"{r.status_code} {r.text[:300]}"
+            if r.status_code == 200:
+                data = r.json()
+                u = data.get("usage", {}) or {}
+                USAGE["model"] = model
+                USAGE["input_tokens"] += u.get("prompt_tokens", 0)
+                USAGE["output_tokens"] += u.get("completion_tokens", 0)
+                print(f"[llm] {model} 200 OK", flush=True)
+                return data["choices"][0]["message"]["content"] or ""
+            print(f"[llm] {model} {last}", flush=True)
+            if r.status_code in (401, 403):
+                raise RuntimeError(f"Gemini API 키 오류(등록한 GEMINI_API_KEY 확인): {last}")
+            if r.status_code == 429:
+                if re.search(r"PerDay|per day|limit: 0|free_tier.*limit", r.text, re.I):
+                    _dead.add(model)  # 일일 한도 소진이나 무료 한도 0: 기다려도 소용없으니 다음 모델로
+                    break
+                time.sleep(_retry_delay(r))  # 분당 한도: 안내된 시간만큼만 기다림
+                continue
+            if r.status_code in (400, 404):
+                _dead.add(model)  # 모델 이름을 못 쓰면 다음 후보로
+                break
+            time.sleep(10)  # 5xx 일시 오류
+    raise RuntimeError(f"Gemini 호출 실패 (모델 {GEMINI_MODELS}, 제외 {sorted(_dead)}). 마지막 응답: {last}")
 
 
 def _claude(system, user, max_tokens, temperature):
@@ -71,7 +95,7 @@ def _claude(system, user, max_tokens, temperature):
     if _client is None:
         import anthropic
         _client = anthropic.Anthropic()
-    msg = _client.messages.create(model=CLAUDE_MODEL, max_tokens=max_tokens, temperature=temperature,
+    msg = _client.messages.create(model=CLAUDE_MODEL, max_tokens=max_tokens,  # 최신 SDK·모델은 temperature 미지원
                                   system=system, messages=[{"role": "user", "content": user}])
     USAGE["model"] = CLAUDE_MODEL
     USAGE["input_tokens"] += msg.usage.input_tokens
