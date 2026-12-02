@@ -19,7 +19,7 @@ from common import DRY_RUN
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 ANTHROPIC_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 PROVIDER = "gemini" if GEMINI_KEY else ("claude" if ANTHROPIC_KEY else "none")
-GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-flash-latest", "gemini-3-flash-preview", "gemini-2.5-flash"] if m]
+GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-flash-latest"] if m]
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL") or "claude-sonnet-5-5"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 MIN_INTERVAL = float(os.environ.get("LLM_MIN_INTERVAL", "7"))  # 초. 무료 티어 분당 한도 대비

@@ -14,6 +14,8 @@ def markdown(cfg, rnd):
          "", "## 1. 요인별 판정", "", "| 요인 | 변화 | 영향도 | 검증 | 요약 |", "|---|---|---|---|---|"]
     for f in rnd["factors"]:
         lv = f"{f['level_before']}→**{f['level_after']}**" if f["level_after"] != f["level_before"] else f["level_before"]
+        if f.get("level_change_blocked"):
+            lv += " (변경 제안은 근거 미확인으로 보류)"
         L.append(f"| {f['id']} {name.get(f['id'], '')} | {ICON.get(f['change'], '')} {f['change']} {f.get('direction', '')} "
                  f"| {lv} | {f['verification']} | {f['summary']} |")
     L += ["", "## 2. 연쇄 영향", ""]

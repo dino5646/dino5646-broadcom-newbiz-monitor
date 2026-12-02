@@ -44,11 +44,15 @@ def main():
         rel = [its[i] for i in j.get("relevant_items", []) if 0 <= i < len(its)]
         claims, verification, change = verify_factor(cfg, j, its)
         ev = {s["url"]: s for c in claims for s in c["sources"]}
+        # 영향도 변경은 근거가 '확인' 또는 '부분확인'일 때만 제안한다 (미확인 근거로 등급을 바꾸지 않음)
+        lvl, blocked = j.get("level_after", f["level"]), False
+        if lvl != f["level"] and verification not in ("확인", "부분확인"):
+            lvl, blocked = f["level"], True
         n_src.update(ev)
         results.append({
             "id": f["id"], "change": change, "direction": j.get("direction", ""),
-            "level_before": f["level"], "level_after": j.get("level_after", f["level"]),
-            "level_change_proposed": j.get("level_after", f["level"]) != f["level"],
+            "level_before": f["level"], "level_after": lvl,
+            "level_change_proposed": lvl != f["level"], "level_change_blocked": blocked,
             "summary": j.get("summary", ""), "reason": j.get("reason", ""),
             "verification": verification, "claims": claims,
             "evidence": list(ev.values()), "n_collected": len(its), "n_relevant": len(rel),
