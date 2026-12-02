@@ -72,7 +72,7 @@ def main():
             "level_up_proposed": sum(r["level_change_proposed"] for r in results),
             "strengthened": sum(r["change"] == "강화" for r in results),
             "held": sum(r["change"] == "보류" for r in results),
-            "llm_calls": USAGE["calls"], "tokens_in": USAGE["input_tokens"], "tokens_out": USAGE["output_tokens"],
+            "llm_provider": USAGE["provider"], "llm_model": USAGE["model"], "llm_calls": USAGE["calls"], "tokens_in": USAGE["input_tokens"], "tokens_out": USAGE["output_tokens"],
         },
     }
     if rnd["mode"] == "dry-run":  # 시험 모드는 결과를 저장하지 않고 화면에만 출력
