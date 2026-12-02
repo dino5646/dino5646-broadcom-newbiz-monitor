@@ -25,6 +25,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 델파이 실행
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}

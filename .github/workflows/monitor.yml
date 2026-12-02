@@ -28,6 +28,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: 감지 루프 실행
         env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
           ONLY: ${{ inputs.only }}
