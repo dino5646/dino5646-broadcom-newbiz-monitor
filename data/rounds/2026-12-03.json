@@ -1,0 +1,1319 @@
+{
+  "round_date": "2026-12-03",
+  "since": "2026-11-28",
+  "mode": "auto",
+  "factors": [
+    {
+      "id": "P1",
+      "change": "강화",
+      "direction": "중 → 중",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "TSMC가 미국 애리조나 투자를 확대하고 첨단 공정(2nm, A16, A14) 개발을 지속하면서 대만 중심 지정학적 집중 및 첨단 공정 리스크 요인이 더욱 부각됨.",
+      "reason": "TSMC의 첨단 공정 발전과 미국 중심 생산 다변화 움직임이 동시에 진행되면서 기존 지정학적·첨단공정 집중 리스크가 강화됨.",
+      "verification": "확인",
+      "claims": [
+        {
+          "text": "TSMC는 미국 애리조나 공장 투자 확대 등 해외 다각화를 추진하면서도 A14 공정 키트 버전 0.9 도달 및 2nm/A16/A14 로드맵을 발전시키고 있다.",
+          "numbers": [
+            "0.9",
+            "265 Billion",
+            "21,000"
+          ],
+          "items": [
+            1,
+            3,
+            7,
+            8
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Taiwan Semiconductor Manufacturing (TSM) Reached Version 0.9 Of Its A14 Process Kit - Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNDR1OXBiSUtBUlRvWFBzTXlEc1NoYU9NeERlZlRQUTZpVVVOZmJ2VmtCRlVBakN6WU9BWnhxS2hYbUV1aTVydndZeUVCNWlUQS1JUEI4MEFNUW1ubHhIQ1hNN2ExbFV1Tll5SWRzT0FXQUtrVlc2OWpBR0hLaGstSXUxcGJ5dEJXS0lEUzRUTk1QMkw4MlZUbk4tYWQwSTB6b3MxVlBqWTR6Q1U?oc=5",
+              "date": "2026-11-29",
+              "domain": "finance.yahoo.com"
+            },
+            {
+              "title": "TSMC’s $265 Billion US Chip Push: 21,000 Arizona Jobs and a Groundbreaking That Redraws the AI Supply Map - BBN Times",
+              "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcHdkbllvdTk3UFVsOWg1YjlQcnZxODhpYS1lNWx1QUtWdUZ5V1A1SVVrb0FwLWJHSXhrbTR0SURjbXl1YkdtbmNUZTlHVFBtNl93MmswaGpiYXRSbWtnV2pqdFY2enV0UEstMUdmTnBBM3c0QmtPei1Pa0xEWE1zRTRIdXZLWjZaRXZnVVJtZlhTeHpUeFc5d1ZybHlLSXB4VGJpZjZCLWVrc0lObjJuQjN5LUpRbTRCYmlSYUFVVF9OVjF2SzdxU3lKUXhNaVE0SlVMZUdR?oc=5",
+              "date": "2026-11-30",
+              "domain": "bbntimes.com"
+            },
+            {
+              "title": "[News] TSMC’s Latest Roadmap Signals Most Customers May Stay on 2nm Until A14, with A16 Mainly for AI Chips - TrendForce",
+              "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQMTlPSjRJX3BrQjVQOFVKcU9SYTdUanFGaVVjWjJCbTFxRmMwSEtBNjZCU0VMQ19hQlVDTHZtX041MTRPUEZnbWVMeXJBdGhrZi1YaXlFNEo5eDUzVUZyZTVpTEZYYlcxQURYMHl1RmhzcTRpY1UwSzJRUjVib2xEcGdoc1JuYmdvbEEyRWdTSkM4UHBUNmxzMU9pRzZWTkI3S0YtVlhiNmlROFBHOHJkbi14el9CdjZMSDVwVVh4ZDE0dVBDbVQtVHgybTgzeF9wcVpyUE94MEM4b0tyYUYtYw?oc=5",
+              "date": "2026-11-30",
+              "domain": "trendforce.com"
+            },
+            {
+              "title": "TSMC’s fifth Phoenix expansion phase adds a south campus to its Arizona chip site - Crypto Briefing",
+              "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE12c0QzbTg3SVA1Yl90b2N1VzdsNFQtRVhJWnhtU0xfVDRPSWJqVDJFM005eG41WTR2SDdLQTVkWDNmVzlKbVduVG42MzdNYjhMaUlac3IwaVBIbXBwYmVYR3FXUVFWN211NDl5cVRxODI4M2s?oc=5",
+              "date": "2026-11-29",
+              "domain": "cryptobriefing.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Taiwan Semiconductor Manufacturing (TSM) Reached Version 0.9 Of Its A14 Process Kit - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQNDR1OXBiSUtBUlRvWFBzTXlEc1NoYU9NeERlZlRQUTZpVVVOZmJ2VmtCRlVBakN6WU9BWnhxS2hYbUV1aTVydndZeUVCNWlUQS1JUEI4MEFNUW1ubHhIQ1hNN2ExbFV1Tll5SWRzT0FXQUtrVlc2OWpBR0hLaGstSXUxcGJ5dEJXS0lEUzRUTk1QMkw4MlZUbk4tYWQwSTB6b3MxVlBqWTR6Q1U?oc=5",
+          "date": "2026-11-29",
+          "domain": "finance.yahoo.com"
+        },
+        {
+          "title": "TSMC’s $265 Billion US Chip Push: 21,000 Arizona Jobs and a Groundbreaking That Redraws the AI Supply Map - BBN Times",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQcHdkbllvdTk3UFVsOWg1YjlQcnZxODhpYS1lNWx1QUtWdUZ5V1A1SVVrb0FwLWJHSXhrbTR0SURjbXl1YkdtbmNUZTlHVFBtNl93MmswaGpiYXRSbWtnV2pqdFY2enV0UEstMUdmTnBBM3c0QmtPei1Pa0xEWE1zRTRIdXZLWjZaRXZnVVJtZlhTeHpUeFc5d1ZybHlLSXB4VGJpZjZCLWVrc0lObjJuQjN5LUpRbTRCYmlSYUFVVF9OVjF2SzdxU3lKUXhNaVE0SlVMZUdR?oc=5",
+          "date": "2026-11-30",
+          "domain": "bbntimes.com"
+        },
+        {
+          "title": "[News] TSMC’s Latest Roadmap Signals Most Customers May Stay on 2nm Until A14, with A16 Mainly for AI Chips - TrendForce",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQMTlPSjRJX3BrQjVQOFVKcU9SYTdUanFGaVVjWjJCbTFxRmMwSEtBNjZCU0VMQ19hQlVDTHZtX041MTRPUEZnbWVMeXJBdGhrZi1YaXlFNEo5eDUzVUZyZTVpTEZYYlcxQURYMHl1RmhzcTRpY1UwSzJRUjVib2xEcGdoc1JuYmdvbEEyRWdTSkM4UHBUNmxzMU9pRzZWTkI3S0YtVlhiNmlROFBHOHJkbi14el9CdjZMSDVwVVh4ZDE0dVBDbVQtVHgybTgzeF9wcVpyUE94MEM4b0tyYUYtYw?oc=5",
+          "date": "2026-11-30",
+          "domain": "trendforce.com"
+        },
+        {
+          "title": "TSMC’s fifth Phoenix expansion phase adds a south campus to its Arizona chip site - Crypto Briefing",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE12c0QzbTg3SVA1Yl90b2N1VzdsNFQtRVhJWnhtU0xfVDRPSWJqVDJFM005eG41WTR2SDdLQTVkWDNmVzlKbVduVG42MzdNYjhMaUlac3IwaVBIbXBwYmVYR3FXUVFWN211NDl5cVRxODI4M2s?oc=5",
+          "date": "2026-11-29",
+          "domain": "cryptobriefing.com"
+        }
+      ],
+      "n_collected": 11,
+      "n_relevant": 5
+    },
+    {
+      "id": "P2",
+      "change": "변화없음",
+      "direction": "유지",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "기준일 이전 보도된 중국의 국유 데이터센터 브로드컴 스위치 사용 조사의 영향이 이어지고 있으나 새로운 중대 국면 변화는 없다.",
+      "reason": "기준일 이전 발생한 중국의 브로드컴 스위치 조사 관련 사안의 재보도에 해당하므로 기준 판단을 바꿀 만한 새로운 변화가 없다.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "중국의 국유 데이터센터 스위치 사용 조사에 따른 브로드컴 주가 하락이 보도되었다.",
+          "numbers": [],
+          "items": [
+            2
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Broadcom stock falls as China probes state data center switch usage - scanx.trade",
+              "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGI3cEt3bF82Wk0wTTh4Q05jd1hqaHNUNjI1eHRxWXhPb3RFQXFDWmxRNnZ3ZHR3Ujdnd1hHUmYtc2dHOV9GcXpyaUlPVjJJUWZ2dk90aUlIX2dOTFRzV2NteVhpWElsYW5PRjg0cUtPQnZWaklOaVFRRkxrTTVxUWRHMlFVYUJUSXJralczTnBpWDVvNzIzMmpER2xFRjNoNE9ncThNM2JkdFpjM3ItMEV6S0c1d2M?oc=5",
+              "date": "2026-12-01",
+              "domain": "scanx.trade"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Broadcom stock falls as China probes state data center switch usage - scanx.trade",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOZGI3cEt3bF82Wk0wTTh4Q05jd1hqaHNUNjI1eHRxWXhPb3RFQXFDWmxRNnZ3ZHR3Ujdnd1hHUmYtc2dHOV9GcXpyaUlPVjJJUWZ2dk90aUlIX2dOTFRzV2NteVhpWElsYW5PRjg0cUtPQnZWaklOaVFRRkxrTTVxUWRHMlFVYUJUSXJralczTnBpWDVvNzIzMmpER2xFRjNoNE9ncThNM2JkdFpjM3ItMEV6S0c1d2M?oc=5",
+          "date": "2026-12-01",
+          "domain": "scanx.trade"
+        }
+      ],
+      "n_collected": 18,
+      "n_relevant": 1
+    },
+    {
+      "id": "P3",
+      "change": "약화",
+      "direction": "중 → 하",
+      "level_before": "중",
+      "level_after": "하",
+      "level_change_proposed": true,
+      "summary": "대만산 칩이 신규 관세에서 제외되거나 협상 대상으로 거론되면서 Broadcom에 미치는 직접적이고 광범위한 관세 타격 우려는 다소 완화되었다.",
+      "reason": "기준 시점의 25% 관세 범위에 비해 예외 및 협상 가능성이 부각되면서 시장 전면적 영향보다는 간접적·가능성 단계로 영향도가 낮아졌다.",
+      "verification": "부분확인",
+      "claims": [
+        {
+          "text": "새로운 관세 조치에서 대만산 반도체가 제외되거나 협상 카드로 활용되는 동향이 보도되었다.",
+          "numbers": [],
+          "items": [
+            0,
+            1,
+            6
+          ],
+          "key": true,
+          "status": "부분확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "The New Tariffs Spare Taiwan's Chips. What It Means for Taiwan Semiconductor and Apple Stock - 24/7 Wall St.",
+              "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRVNlNTlfUXdPMloxRVBId2RGMHVmREdyNFpSc2JVVXRzbGFVSzdIWkVmRXBhNlREbTJhdXdiSThCQTRGd0ZhVjE2QlBRbTFNVnhnYTMwM25ZbV9xVHQ2VURjcEtpbE51aWFpZS16WjRGNEg4aDdONURvR21JUmRIVU9IcWpBeFNpdFhYOWJybHRIUmFLSmNvSGRidFE4eGtYOXQ5QzJRY29BdmFxMkVNMWdfMm5HdzZhTE5nYWplUlVOZm9zdWpxVlUtN3ZwNlU?oc=5",
+              "date": "2026-12-01",
+              "domain": "247wallst.com"
+            },
+            {
+              "title": "The New Tariffs Spare Taiwan’s Chips. What It Means for Taiwan Semiconductor and Apple Stock - Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2ttWUdURHhSOHZERUN4aTU1NVkwNDdxemVEUmdtLUNRSERLNzBaM3BsU0FzYUFkQTRTUDQ1Y2M4MzhFQ2dPNVM2M3V4SFFEc0hBX2RoMnVGNHBYNFVtaVRaOTlzUFA2UFBGR0xVdUtoUTJWckpTb1l0b3BwZElua296Ykx2ZkhOcmwyTXJPMFpsWFVPMzAtY3RGYzY1dw?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.yahoo.com"
+            },
+            {
+              "title": "US Overcapacity Tariffs Turn Taiwan's Chip Edge Into a Bargaining Chip - Newswav",
+              "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaFUzeTFSQllkTTVVNE5rMUYzQjRXd05LS3pISTVhYVNZT3NEdzhPQi04NGtCX2w2S21iVFdNd2c0elhELVFRMENkQXZ0UE4tSzIxYVJGRTJNNTRETmVKOElyNnlzdkNCSUVjNHE0UUx6LTRsaFgxYk8wbEtFNVZjVVFEXzNzaEFxLWpVUWZ5UXpaSWsyR2U5OVRZUklKMzFnLUZMV2djNFgyeDRsbUgyYg?oc=5",
+              "date": "2026-11-29",
+              "domain": "newswav.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "The New Tariffs Spare Taiwan's Chips. What It Means for Taiwan Semiconductor and Apple Stock - 24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQRVNlNTlfUXdPMloxRVBId2RGMHVmREdyNFpSc2JVVXRzbGFVSzdIWkVmRXBhNlREbTJhdXdiSThCQTRGd0ZhVjE2QlBRbTFNVnhnYTMwM25ZbV9xVHQ2VURjcEtpbE51aWFpZS16WjRGNEg4aDdONURvR21JUmRIVU9IcWpBeFNpdFhYOWJybHRIUmFLSmNvSGRidFE4eGtYOXQ5QzJRY29BdmFxMkVNMWdfMm5HdzZhTE5nYWplUlVOZm9zdWpxVlUtN3ZwNlU?oc=5",
+          "date": "2026-12-01",
+          "domain": "247wallst.com"
+        },
+        {
+          "title": "The New Tariffs Spare Taiwan’s Chips. What It Means for Taiwan Semiconductor and Apple Stock - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOd2ttWUdURHhSOHZERUN4aTU1NVkwNDdxemVEUmdtLUNRSERLNzBaM3BsU0FzYUFkQTRTUDQ1Y2M4MzhFQ2dPNVM2M3V4SFFEc0hBX2RoMnVGNHBYNFVtaVRaOTlzUFA2UFBGR0xVdUtoUTJWckpTb1l0b3BwZElua296Ykx2ZkhOcmwyTXJPMFpsWFVPMzAtY3RGYzY1dw?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.yahoo.com"
+        },
+        {
+          "title": "US Overcapacity Tariffs Turn Taiwan's Chip Edge Into a Bargaining Chip - Newswav",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQaFUzeTFSQllkTTVVNE5rMUYzQjRXd05LS3pISTVhYVNZT3NEdzhPQi04NGtCX2w2S21iVFdNd2c0elhELVFRMENkQXZ0UE4tSzIxYVJGRTJNNTRETmVKOElyNnlzdkNCSUVjNHE0UUx6LTRsaFgxYk8wbEtFNVZjVVFEXzNzaEFxLWpVUWZ5UXpaSWsyR2U5OVRZUklKMzFnLUZMV2djNFgyeDRsbUgyYg?oc=5",
+          "date": "2026-11-29",
+          "domain": "newswav.com"
+        }
+      ],
+      "n_collected": 7,
+      "n_relevant": 3
+    },
+    {
+      "id": "P4",
+      "change": "강화",
+      "direction": "반전 완화 → 강화",
+      "level_before": "중",
+      "level_after": "상",
+      "level_change_proposed": true,
+      "summary": "미국의 대중국 수출 통제와 관련 의혹에 대한 의회 조사가 심화되고, 중국 빅테크 기업들이 엔비디아 칩 예산을 자국산으로 전환하는 등 규제 영향이 시장 전반으로 확대되고 있다.",
+      "reason": "미국의 고강도 수출 통제 집행과 의회 감시가 강화되고 중국의 자국산 전환이 가속화되면서 시장 전체에 미치는 영향이 커졌기 때문이다.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "미국의 대중국 칩 규제 여파로 텐센트, 알리바바, 바이트댄스 등이 엔비디아 예산을 국내산 칩으로 전환하고 있다.",
+          "numbers": [
+            "2027"
+          ],
+          "items": [
+            2,
+            3
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Tencent, Alibaba, ByteDance Cut 2027 Nvidia Spend - CASRAI",
+              "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQWNJNGZQbW56Wmw2dVBrcGZXdlByYWFMUnJuYVJadmFXY0YwWnNXMXhPZjVOaG9IZ3pFT2dJdmtnR3pQZktXNWltb2dFRW1VRjgwSnZUeDdVX2RpVThkVm1Xdzh6RXJxVjJTekw3eFRzUkR4U3dsTXVxZXBydTg5TmxMOWJTdFk2ZHVBUko3WmU?oc=5",
+              "date": "2026-12-02",
+              "domain": "casrai.org"
+            },
+            {
+              "title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+              "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
+              "date": "2026-12-02",
+              "domain": "reuters.com"
+            }
+          ]
+        },
+        {
+          "text": "미 상무장관이 엔비디아의 중국 칩 수출 및 밀수 의혹 관련 조사로 상원 청문회 출석 및 소환 위협에 직면했다.",
+          "numbers": [],
+          "items": [
+            15,
+            16,
+            17
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Lutnick to attend Senate hearing on AI chip exports amid Nvidia smuggling controversy - digitimes",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUk1kc3VDNjlXYTNFRHVyekwtMDUtd3h2LU1QOTQzeE4zdkN6U3M5eXM5THlQSmViM0RicEw1d0VLR1VoWUpUVG1lQ08zQjJyRldza2xVVEpUQXpRbU83QVBnd2RiWmtFSzdMbjlXMGpQcHF4bEhlWFF5V1pTdUlQbjNFM2wtZHRJWDBOS2VLdGxaaFBY?oc=5",
+              "date": "2026-12-02",
+              "domain": "digitimes.com"
+            },
+            {
+              "title": "US Commerce Secretary faces Senate subpoena threat over Nvidia chip exports - Business Standard",
+              "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOFI0dWRxZnpHbFczbmpMdHJBQkNYMHh3d1pvOVVNaWk5b05vMGRudWV0SXhNaFFGUzZtZFJwcURPeTFXV0VuLWk5RkFWREVPb3lFc2p2emV3YmJ5S2tieEZmbUNnekVMcjZYUG9RNkxQOGlWSTl0emZ3MG5Pb3gzT3JSejZpTkZZTkFhUEw2MzB3LWJrX0d6UzdmTVM1dWlUWHFmUjBMWnFvUWZ2SnFUaHgxcV92R21IOXN6NXBFQTViaDE2aXl6ZzZWLXdGa1R4MGFfOXFkUdIB3AFBVV95cUxQbjFUZlVNV3Zib3AxZTJ3d19zRWVORUVqbllrcWM3T3MwZUx1dWJ1TDlHejExQUd5YnZlMklwWktYR2hDRHpwOTc1UHVMMXl4RWhLZExpcld6S0pQR2d5M0s5enl2LTgzdnRUZDA2UWZhb3F5NHdZS1UtamxPNjFoYkFiSVMxeW5KNjNsY0FybkZFM05qSW13RVhPXzJ0VkstMTZaVVdyZm5kOXlLWGQ1aGhzZl9ndHh4bEE5dDNFV1daOTBVU3B6UEhEYmpTSHU5dWRYajlZNm9KQ2li?oc=5",
+              "date": "2026-12-02",
+              "domain": "business-standard.com"
+            },
+            {
+              "title": "Lutnick to testify after refusal amid Nvidia China chip probe: report - TradingView",
+              "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRjhCR2VRZkU4bzhjcTA5MXoyT3k1Yno4dGNDTmNEZ0t5TXdfYldTaGFHeEJYX2JwNUFwSkd3NTIxWW9aYy0zbFI2a0t1ZTdseFVzU2pTNFliRUxhNDFWQUlxejJKdDZMRnB4THpxM2FRZWhrMFJlZ2poU1pQbGZ3UDM1b2VmTFZDbzRvam02V0RnUlZGT0diVU9ONVlwdXBNQWx0cjg4cXcyaTJyTHJQemgwOEJZU19iQWxxb2d1QmtVc2hyVW04YzlXVQ?oc=5",
+              "date": "2026-12-02",
+              "domain": "tradingview.com"
+            }
+          ]
+        },
+        {
+          "text": "미국의 대중국 칩 제재로 인해 JP모건은 중국의 AI 칩 자급률이 2028년까지 80%에 이를 것으로 전망했다.",
+          "numbers": [
+            "80%",
+            "2028"
+          ],
+          "items": [
+            9
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "U.S. Chip Ban Spurs Homegrown Supply Chain: JPMorgan Projects China's AI Chip Self-Sufficiency to Hit 80% by 2028 - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vM1BkcENEdExrZGljRXZ6aFhrem9HU1Y3U2pCVE1BQUFqY1huNzlEU3YxUXhqVldDeFU5NUxLOUlzOTl5cWZSTGRWRmgzd2lOZGhhSVZPZmpnazJHbXJRVW9BTnlDa3Q4VlVoNXZyV1MyN3VETWc?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.biggo.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Tencent, Alibaba, ByteDance Cut 2027 Nvidia Spend - CASRAI",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQWNJNGZQbW56Wmw2dVBrcGZXdlByYWFMUnJuYVJadmFXY0YwWnNXMXhPZjVOaG9IZ3pFT2dJdmtnR3pQZktXNWltb2dFRW1VRjgwSnZUeDdVX2RpVThkVm1Xdzh6RXJxVjJTekw3eFRzUkR4U3dsTXVxZXBydTg5TmxMOWJTdFk2ZHVBUko3WmU?oc=5",
+          "date": "2026-12-02",
+          "domain": "casrai.org"
+        },
+        {
+          "title": "EXCLUSIVE: Tencent, Alibaba, and ByteDance shift Nvidia budgets to domestic chips after US curbs, sources say - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOeG10Z2lrM0hYR25tU2dLMW1FaEhxSHljR2llellXMDJYc25MTDRLVWhSMmttdERqX3hHTlFGaTZ2VXA1b0Q5Z2FkSFVDTnVvSlp4VlZ2Vnc5dFFza1dSb1hZYzZFWjJsUUtPZFVvU3ZUQ1d3anh4RDhLMFl1akVZOHVpZ1ZMLVdsdzhvakxPeHdEZjNVSzNaWWpkel8wQ0lHTFc1NV9uRVlibUg1RVhoZnZ5SEFuRHJnUmtyaHc5N0EwSWVlWlU4TFdla3NZTHotOFNB?oc=5",
+          "date": "2026-12-02",
+          "domain": "reuters.com"
+        },
+        {
+          "title": "Lutnick to attend Senate hearing on AI chip exports amid Nvidia smuggling controversy - digitimes",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNUk1kc3VDNjlXYTNFRHVyekwtMDUtd3h2LU1QOTQzeE4zdkN6U3M5eXM5THlQSmViM0RicEw1d0VLR1VoWUpUVG1lQ08zQjJyRldza2xVVEpUQXpRbU83QVBnd2RiWmtFSzdMbjlXMGpQcHF4bEhlWFF5V1pTdUlQbjNFM2wtZHRJWDBOS2VLdGxaaFBY?oc=5",
+          "date": "2026-12-02",
+          "domain": "digitimes.com"
+        },
+        {
+          "title": "US Commerce Secretary faces Senate subpoena threat over Nvidia chip exports - Business Standard",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQOFI0dWRxZnpHbFczbmpMdHJBQkNYMHh3d1pvOVVNaWk5b05vMGRudWV0SXhNaFFGUzZtZFJwcURPeTFXV0VuLWk5RkFWREVPb3lFc2p2emV3YmJ5S2tieEZmbUNnekVMcjZYUG9RNkxQOGlWSTl0emZ3MG5Pb3gzT3JSejZpTkZZTkFhUEw2MzB3LWJrX0d6UzdmTVM1dWlUWHFmUjBMWnFvUWZ2SnFUaHgxcV92R21IOXN6NXBFQTViaDE2aXl6ZzZWLXdGa1R4MGFfOXFkUdIB3AFBVV95cUxQbjFUZlVNV3Zib3AxZTJ3d19zRWVORUVqbllrcWM3T3MwZUx1dWJ1TDlHejExQUd5YnZlMklwWktYR2hDRHpwOTc1UHVMMXl4RWhLZExpcld6S0pQR2d5M0s5enl2LTgzdnRUZDA2UWZhb3F5NHdZS1UtamxPNjFoYkFiSVMxeW5KNjNsY0FybkZFM05qSW13RVhPXzJ0VkstMTZaVVdyZm5kOXlLWGQ1aGhzZl9ndHh4bEE5dDNFV1daOTBVU3B6UEhEYmpTSHU5dWRYajlZNm9KQ2li?oc=5",
+          "date": "2026-12-02",
+          "domain": "business-standard.com"
+        },
+        {
+          "title": "Lutnick to testify after refusal amid Nvidia China chip probe: report - TradingView",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRjhCR2VRZkU4bzhjcTA5MXoyT3k1Yno4dGNDTmNEZ0t5TXdfYldTaGFHeEJYX2JwNUFwSkd3NTIxWW9aYy0zbFI2a0t1ZTdseFVzU2pTNFliRUxhNDFWQUlxejJKdDZMRnB4THpxM2FRZWhrMFJlZ2poU1pQbGZ3UDM1b2VmTFZDbzRvam02V0RnUlZGT0diVU9ONVlwdXBNQWx0cjg4cXcyaTJyTHJQemgwOEJZU19iQWxxb2d1QmtVc2hyVW04YzlXVQ?oc=5",
+          "date": "2026-12-02",
+          "domain": "tradingview.com"
+        },
+        {
+          "title": "U.S. Chip Ban Spurs Homegrown Supply Chain: JPMorgan Projects China's AI Chip Self-Sufficiency to Hit 80% by 2028 - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1vM1BkcENEdExrZGljRXZ6aFhrem9HU1Y3U2pCVE1BQUFqY1huNzlEU3YxUXhqVldDeFU5NUxLOUlzOTl5cWZSTGRWRmgzd2lOZGhhSVZPZmpnazJHbXJRVW9BTnlDa3Q4VlVoNXZyV1MyN3VETWc?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.biggo.com"
+        }
+      ],
+      "n_collected": 20,
+      "n_relevant": 15
+    },
+    {
+      "id": "P5",
+      "change": "강화",
+      "direction": "합의 진행 → 합의 진행 (강화)",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "미국의 관세 관련 움직임과 불확실성이 지속되면서 대만 등 관련 지역의 투자 및 공급망 다변화 압력이 커지고 있다.",
+      "reason": "기준 시점의 미-대만 투자·무역 합의 관련 환경에서 미국 관세 정책으로 인한 공급망 변화 압력이 기사들을 통해 한층 가중되고 있음을 확인함.",
+      "verification": "부분확인",
+      "claims": [
+        {
+          "text": "미국의 관세 불확실성과 무역 전환이 대만 반도체 기업들의 생산 다변화 가능성을 높이고 있다.",
+          "numbers": [],
+          "items": [
+            2,
+            4,
+            7
+          ],
+          "key": true,
+          "status": "부분확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "3 Taiwan Chip Stocks Retail Investors Are Watching After Tariff Driven Trade Shifts - Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdzV5OVMyWlBuU05vM1E2aFdaUFlWTjl6bmhhYlBURTRmaW5oU3NiaEZDSGd1RlllMHNiUTEyY0Vqd0l3OXVNSDJ1c2J0bURkcXNZTk5jOWFSa3pZTEkydWFpQl9DOExBd1pkNmRUTTdNZnpNZ0lYM0p4aFhuWVpSbkQ3VGt1NF9qcFc2bllNRXNpU19hTmtJ?oc=5",
+              "date": "2026-11-29",
+              "domain": "finance.yahoo.com"
+            },
+            {
+              "title": "Notes from Central Taiwan: US tariff uncertainty could push Taiwanese firms to diversify production - Taipei Times",
+              "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16bmF3RzN1N29pZ3NmdkdCYTVoNTZ5b3BuajJJRXZvTHBIazVna1NIVW5MNEQ5VTZ5a2dJZDdUNWFoZjFLQ1dJMWd6eE1hTHE3RmtVZVkySmVwaHk2LVZCWXVqazMybGxPaC1vVXgyYVhRc2ZrSDY0?oc=5",
+              "date": "2026-11-29",
+              "domain": "taipeitimes.com"
+            },
+            {
+              "title": "US tariff expansion puts Asia’s tech exporters at risk despite AI investment support - UOB - TNGlobal",
+              "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMmQxenpGb2tiSU9LNjZQOGxMY0EtNFMyTEZRaTU1MTM3dzB6TlRfak44ZTVfZm0zeVZLcUlJR3FBUVZJM3N3UEFyTlUzN293RHc0dUdvckJCT080aC1aMWQzbVVjSjAzMzBjeXV3M3RmWEdxbTV6TUxZQUpqU2ROaFpYVndqcEwzYk14aXEtQUtISVFWREF3M05YTXczVkJiOXp3dTZ6VEhYX0NGWTU1Qm5Xd1JJT3k0NEhSZ0J3Mm4?oc=5",
+              "date": "2026-12-01",
+              "domain": "technode.global"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "3 Taiwan Chip Stocks Retail Investors Are Watching After Tariff Driven Trade Shifts - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdzV5OVMyWlBuU05vM1E2aFdaUFlWTjl6bmhhYlBURTRmaW5oU3NiaEZDSGd1RlllMHNiUTEyY0Vqd0l3OXVNSDJ1c2J0bURkcXNZTk5jOWFSa3pZTEkydWFpQl9DOExBd1pkNmRUTTdNZnpNZ0lYM0p4aFhuWVpSbkQ3VGt1NF9qcFc2bllNRXNpU19hTmtJ?oc=5",
+          "date": "2026-11-29",
+          "domain": "finance.yahoo.com"
+        },
+        {
+          "title": "Notes from Central Taiwan: US tariff uncertainty could push Taiwanese firms to diversify production - Taipei Times",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16bmF3RzN1N29pZ3NmdkdCYTVoNTZ5b3BuajJJRXZvTHBIazVna1NIVW5MNEQ5VTZ5a2dJZDdUNWFoZjFLQ1dJMWd6eE1hTHE3RmtVZVkySmVwaHk2LVZCWXVqazMybGxPaC1vVXgyYVhRc2ZrSDY0?oc=5",
+          "date": "2026-11-29",
+          "domain": "taipeitimes.com"
+        },
+        {
+          "title": "US tariff expansion puts Asia’s tech exporters at risk despite AI investment support - UOB - TNGlobal",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMmQxenpGb2tiSU9LNjZQOGxMY0EtNFMyTEZRaTU1MTM3dzB6TlRfak44ZTVfZm0zeVZLcUlJR3FBUVZJM3N3UEFyTlUzN293RHc0dUdvckJCT080aC1aMWQzbVVjSjAzMzBjeXV3M3RmWEdxbTV6TUxZQUpqU2ROaFpYVndqcEwzYk14aXEtQUtISVFWREF3M05YTXczVkJiOXp3dTZ6VEhYX0NGWTU1Qm5Xd1JJT3k0NEhSZ0J3Mm4?oc=5",
+          "date": "2026-12-01",
+          "domain": "technode.global"
+        }
+      ],
+      "n_collected": 15,
+      "n_relevant": 3
+    },
+    {
+      "id": "E1",
+      "change": "강화",
+      "direction": "확대 지속 → 추가 급증 전망 및 차입 리스크 부각",
+      "level_before": "상",
+      "level_after": "상",
+      "level_change_proposed": false,
+      "summary": "주요 클라우드 업체의 내년 AI 설비투자가 1조 달러를 넘을 것이라는 전망과 반도체 기업들의 강력한 AI 수요 지속 발표가 이어지며 투자 확대 기조가 더욱 공고해졌다.",
+      "reason": "빅테크 및 클라우드 업체의 AI 인프라 투자 규모가 1조 달러를 넘어설 것이라는 구체적 전망과 시장 수요 호조가 확인되어 영향도 '상'을 유지하며 기조가 강화됨.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "무디스는 6대 주요 미국 클라우드 업체의 내년 AI 설비투자가 1조 달러를 상회할 것으로 경고했다.",
+          "numbers": [
+            "$1 Trillion"
+          ],
+          "items": [
+            17,
+            19
+          ],
+          "key": true,
+          "status": "부분확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Moody's Warns: Six Major US Cloud Providers' AI Capex to Top $1 Trillion Next Year, Shifting Financing Risk to Banks - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KS25Uakk2cHlJNHhfd21jLWVnN0U3RmlmN2c2RUhzX3dxOG9lcEpGak91MmJqM2dLNFpLMFE4SGpJVEZTRlgzWXZKLVktMDkyU1VOcWlyQ3pQUHF6ckJSTy1XTlVlSzl2UWQ5Y2NNR3o5TnhOSVE?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.biggo.com"
+            },
+            {
+              "title": "Moody's sees the $1 trillion AI buildout pushing more risk onto lenders - Startup Fortune",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWC1RN3h3WmRybVF5NXNmbFpnUFM0MzJQbWNVeHdXUnVtWF9ZcEYyMHJpQjhXemc5Nk14cGNrdmdwcTJSZ0lIbUlHdHZXMDVadnhVcXRSTndKU3pKdGpsRlNqRldsd2M4SFVDeG8ybVJXQTRJakJkVjg4Tjk0QXJGd1JJY042V1Y4ZTE4R1NGRlJkVS1hXzUyRUhGOFVkdw?oc=5",
+              "date": "2026-12-01",
+              "domain": "startupfortune.com"
+            }
+          ]
+        },
+        {
+          "text": "마블 테크놀로지는 AI 수요 공포가 아니라고 언급하며 FY2028 매출 전망을 22억 달러 이상으로 상향 조정했다.",
+          "numbers": [
+            "Over $22 Billion"
+          ],
+          "items": [
+            1
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "[Marvell Technology Q3 2027 Earnings Call] Marvell Raises FY2028 Revenue Outlook to Over $22 Billion, Citing 'Opposite' of AI Demand Fears - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZdldmTVk4VmZ5Vkt5VmVCbllUblpkbVpmYl9kMU1iSGs3RVhXWHhzNUVRTHpiMnFqNFdTRXFXQzRwakZmTkZnaVg4SUIwbGxTd1FzdnlTbXJZS1h4N1E?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.biggo.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Moody's Warns: Six Major US Cloud Providers' AI Capex to Top $1 Trillion Next Year, Shifting Financing Risk to Banks - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9KS25Uakk2cHlJNHhfd21jLWVnN0U3RmlmN2c2RUhzX3dxOG9lcEpGak91MmJqM2dLNFpLMFE4SGpJVEZTRlgzWXZKLVktMDkyU1VOcWlyQ3pQUHF6ckJSTy1XTlVlSzl2UWQ5Y2NNR3o5TnhOSVE?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.biggo.com"
+        },
+        {
+          "title": "Moody's sees the $1 trillion AI buildout pushing more risk onto lenders - Startup Fortune",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNWC1RN3h3WmRybVF5NXNmbFpnUFM0MzJQbWNVeHdXUnVtWF9ZcEYyMHJpQjhXemc5Nk14cGNrdmdwcTJSZ0lIbUlHdHZXMDVadnhVcXRSTndKU3pKdGpsRlNqRldsd2M4SFVDeG8ybVJXQTRJakJkVjg4Tjk0QXJGd1JJY042V1Y4ZTE4R1NGRlJkVS1hXzUyRUhGOFVkdw?oc=5",
+          "date": "2026-12-01",
+          "domain": "startupfortune.com"
+        },
+        {
+          "title": "[Marvell Technology Q3 2027 Earnings Call] Marvell Raises FY2028 Revenue Outlook to Over $22 Billion, Citing 'Opposite' of AI Demand Fears - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5ZdldmTVk4VmZ5Vkt5VmVCbllUblpkbVpmYl9kMU1iSGs3RVhXWHhzNUVRTHpiMnFqNFdTRXFXQzRwakZmTkZnaVg4SUIwbGxTd1FzdnlTbXJZS1h4N1E?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.biggo.com"
+        }
+      ],
+      "n_collected": 20,
+      "n_relevant": 5
+    },
+    {
+      "id": "E2",
+      "change": "보류",
+      "direction": "제약 심화 → 제약 지속 및 심화",
+      "level_before": "상",
+      "level_after": "상",
+      "level_change_proposed": false,
+      "summary": "기준일 이후에도 데이터 센터 전력 공급 제약과 그리드 병목 현상으로 인한 프로젝트 지연 소식이 지속적으로 보도되고 있다.",
+      "reason": "데이터 센터 전력 및 송배전망 제약으로 인한 인프라 차질 문제가 시장 전반에 걸쳐 지속 확인되므로 영향도 '상'을 유지한다.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "AI 데이터 센터 관련하여 다수의 프로젝트가 전력 공급 문제 등으로 인해 차단되거나 지연되고 있다.",
+          "numbers": [
+            "120",
+            "$198B"
+          ],
+          "items": [
+            3
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "AI Data Centers: 120 Projects, $198B Blocked or Delayed - shattered.io",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWnc2SzVLakJScjR3bi1FLWRqaTM1QTh1c19mLXJ1eFhid0lucTI2TzVjTEZUNUdGb1pRVXpfSUZrRmpGSzA3RE9qV0NKVTNZRXo1aklPci13VzJEV1BObXlubXo3YkhEcWJQUFBtQ0dMM3k5aTdVeDVrZkRtQjh5VHE5WDFEMGlDTFdnTDFnVTI3S0o1SWhhMzM3dkM?oc=5",
+              "date": "2026-11-28",
+              "domain": "shattered.io"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "AI Data Centers: 120 Projects, $198B Blocked or Delayed - shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWnc2SzVLakJScjR3bi1FLWRqaTM1QTh1c19mLXJ1eFhid0lucTI2TzVjTEZUNUdGb1pRVXpfSUZrRmpGSzA3RE9qV0NKVTNZRXo1aklPci13VzJEV1BObXlubXo3YkhEcWJQUFBtQ0dMM3k5aTdVeDVrZkRtQjh5VHE5WDFEMGlDTFdnTDFnVTI3S0o1SWhhMzM3dkM?oc=5",
+          "date": "2026-11-28",
+          "domain": "shattered.io"
+        }
+      ],
+      "n_collected": 20,
+      "n_relevant": 3
+    },
+    {
+      "id": "E3",
+      "change": "변화없음",
+      "direction": "강화 → 강화",
+      "level_before": "상",
+      "level_after": "상",
+      "level_change_proposed": false,
+      "summary": "아마존 등의 대규모 전환사채 발행과 AI 부채 누적 우려가 지속되고 있으나, 브로드컴의 직접적인 추가 자금조달 리스크나 조건 변경에 관한 새로운 팩트는 확인되지 않는다.",
+      "reason": "AI 인프라 관련 부채 조달 우려는 계속되고 있으나, 브로드컴 자체의 앤트로픽 관련 금융 구조나 추가 부채 이슈에 직접적인 새로운 변화를 입증할 구체적 내용이 없어 기준 판단을 유지한다.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "아마존이 130억 달러 규모의 전환사채를 발행하면서 AI 인프라 자금 조달에 따른 부채 우려가 부각되었다.",
+          "numbers": [
+            "13 billion",
+            "130억 달러"
+          ],
+          "items": [
+            1,
+            8,
+            9
+          ],
+          "key": true,
+          "status": "부분확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Amazon.com (AMZN) Raises New Debt To Fund 2026 AI Infrastructure Buildout - Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVGJKdkFzd3BQZFFOSHVQd004Vi02ZTNxcGViSnVPRHlCMk9qYzV2XzVfMFZjUzNNZmR0bG9zWFgtSmQ0T2hCaHozMVVDanM1blRGVUtLRHF6cHlfQjhpWGdLdFUtN2pZUWhIWElQOEVydjJmNURHZEpkNUhieE11S2R0X0JIYzVKczQ2UWhLUGZ2NXl2Vnc?oc=5",
+              "date": "2026-11-30",
+              "domain": "finance.yahoo.com"
+            },
+            {
+              "title": "Amazon falls as $13 billion convertible debt offering raises AI financing question - Investing.com",
+              "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTFFMT2daZHhJT3pJYTh1X2lFNHVyNjdkVEMtdzRfdW9xcjdhTlY0TXVFRlUyX1JGUFpLTUZHYUJWMk5jbzE4bXhoVy1XZnZKUFNydFFVOXZUYXB5RFBjR195Y0c5SzJ1MkdQcU14UkZvNnF4eUtkdURxRnVjNUVpXzNpZ1JyUkJoYjRxeE1QNXBmN2tDb0lTRV94M0gxNG84WkJ6WFFxcXpya3B2TzFPajBIaXM2ZkxENGJZWTQ1cG1Ob2xYQXZ1TnJzR0ZDM24weTBrTw?oc=5",
+              "date": "2026-12-01",
+              "domain": "investing.com"
+            },
+            {
+              "title": "Amazon's $13 Billion Convertible Bond Sale Puts AI Debt Load Back in the Spotlight - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01dVp2UDJ6MmpGTXNlOWUwdzl6cDZYN29iQjNRd29OVU5NSWd4Z1cwazJiME0tR2dMWWtkUm9abi1UdklXcHdUempVYURnQjRFajV1aE96eGQxMjZHUW9oV0tlaERmOGxhRlRBekRhRTl2bldRY2c?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.biggo.com"
+            }
+          ]
+        },
+        {
+          "text": "올해 AI 부채 발행 규모가 3,680억 달러에 달하며 크레딧 시장 전반의 자금 조달 위험이 지속되고 있다.",
+          "numbers": [
+            "$368B",
+            "368B"
+          ],
+          "items": [
+            14
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "AI debt issuance hits $368B, reshaping credit market dynamics this year - Crypto Briefing",
+              "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVXRvSFNPNDRDWTNPWC03bkxsMnRQM2dfNko2REZtTWI4YkZRLWJ4eEVMVzFyMXRKcW9Sei1JOVp4ektaOW9IRk5DZjVRTW5GRVY1d1BGczZyOWtjdkNIZkxUb2lVMUJSY2E3RDhvR3pnVGRpWkYzNWFQU1ptQlFpTnBvdUdiNDNxQkM0ODRLUngzRUtLRzh6Q3JlTFBNdw?oc=5",
+              "date": "2026-11-30",
+              "domain": "cryptobriefing.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Amazon.com (AMZN) Raises New Debt To Fund 2026 AI Infrastructure Buildout - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQVGJKdkFzd3BQZFFOSHVQd004Vi02ZTNxcGViSnVPRHlCMk9qYzV2XzVfMFZjUzNNZmR0bG9zWFgtSmQ0T2hCaHozMVVDanM1blRGVUtLRHF6cHlfQjhpWGdLdFUtN2pZUWhIWElQOEVydjJmNURHZEpkNUhieE11S2R0X0JIYzVKczQ2UWhLUGZ2NXl2Vnc?oc=5",
+          "date": "2026-11-30",
+          "domain": "finance.yahoo.com"
+        },
+        {
+          "title": "Amazon falls as $13 billion convertible debt offering raises AI financing question - Investing.com",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQTFFMT2daZHhJT3pJYTh1X2lFNHVyNjdkVEMtdzRfdW9xcjdhTlY0TXVFRlUyX1JGUFpLTUZHYUJWMk5jbzE4bXhoVy1XZnZKUFNydFFVOXZUYXB5RFBjR195Y0c5SzJ1MkdQcU14UkZvNnF4eUtkdURxRnVjNUVpXzNpZ1JyUkJoYjRxeE1QNXBmN2tDb0lTRV94M0gxNG84WkJ6WFFxcXpya3B2TzFPajBIaXM2ZkxENGJZWTQ1cG1Ob2xYQXZ1TnJzR0ZDM24weTBrTw?oc=5",
+          "date": "2026-12-01",
+          "domain": "investing.com"
+        },
+        {
+          "title": "Amazon's $13 Billion Convertible Bond Sale Puts AI Debt Load Back in the Spotlight - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01dVp2UDJ6MmpGTXNlOWUwdzl6cDZYN29iQjNRd29OVU5NSWd4Z1cwazJiME0tR2dMWWtkUm9abi1UdklXcHdUempVYURnQjRFajV1aE96eGQxMjZHUW9oV0tlaERmOGxhRlRBekRhRTl2bldRY2c?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.biggo.com"
+        },
+        {
+          "title": "AI debt issuance hits $368B, reshaping credit market dynamics this year - Crypto Briefing",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNVXRvSFNPNDRDWTNPWC03bkxsMnRQM2dfNko2REZtTWI4YkZRLWJ4eEVMVzFyMXRKcW9Sei1JOVp4ektaOW9IRk5DZjVRTW5GRVY1d1BGczZyOWtjdkNIZkxUb2lVMUJSY2E3RDhvR3pnVGRpWkYzNWFQU1ptQlFpTnBvdUdiNDNxQkM0ODRLUngzRUtLRzh6Q3JlTFBNdw?oc=5",
+          "date": "2026-11-30",
+          "domain": "cryptobriefing.com"
+        }
+      ],
+      "n_collected": 20,
+      "n_relevant": 11
+    },
+    {
+      "id": "E4",
+      "change": "변화없음",
+      "direction": "중 → 중",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "기준일 이후 수집된 기사들에는 브로드컴의 AI 투자 수익화 지연과 관련된 구체적인 실적이나 새로운 팩트가 포함되어 있지 않다.",
+      "reason": "기준 판단을 바꿀 만한 새로운 사실이나 수치가 기사에 제시되지 않아 기존 상태를 유지한다.",
+      "verification": "해당없음",
+      "claims": [],
+      "evidence": [],
+      "n_collected": 6,
+      "n_relevant": 0
+    },
+    {
+      "id": "S1",
+      "change": "변화없음",
+      "direction": "중 → 중",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "기업들의 AI 활용 확산 움직임과 초기 도입 단계 및 엔지니어링 격차 문제가 혼재되어 나타남.",
+      "reason": "기준 시점의 전반적인 기업 AI 활용 확산 추세와 일치하며 시장 전체의 새로운 구조적 전환을 일으킬 만한 결정적 변화는 보이지 않음.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "알리바바 조사 결과 엔지니어링 격차로 인해 기업의 18%만 AI 에이전트를 프로덕션에 투입하고 있음.",
+          "numbers": [
+            "18%"
+          ],
+          "items": [
+            5
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Alibaba Survey: Just 18% Put AI Agents in Production as Engineering Gaps Persist - Virtualization Review",
+              "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxORUdDcjVOZlpJLWFGWG1VbVFUeTlJcXdzWTNvTFRlUTdxdVFING84LWFCYnotdWVrbmtPVU5MTk03UV9qOHpqVlBRQ3BCUDBnS2RmVFQtMGhUVlEtemtqT1lQcUxMOVRDQlB6bHlGd2ZtQUlfamliUVZMOUVZOWpVYkNsbUk4Sm9Lc3JlS2ZJVlJoNEI5MUg1cGpKLW8zbXQxcllQVV94SWF5Z0tqUnJOUmZUM0FpTWNaZG1mZTN5bS16ZlRXMkFZTWpyN28ySTViY1NpdDYzUzlVX01x?oc=5",
+              "date": "2026-11-30",
+              "domain": "virtualizationreview.com"
+            }
+          ]
+        },
+        {
+          "text": "중국 기업의 절반 이상이 내년에 AI 지출을 늘릴 예정이나 51job 조사에 따르면 10곳 중 7곳은 여전히 AI 도입 초기 단계에 머물러 있음.",
+          "numbers": [
+            "51"
+          ],
+          "items": [
+            7
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Over Half of Chinese Companies to Boost AI Spending Next Year, 51job Survey Finds Seven in Ten Still Stuck in AI's 'Shallow End' - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE16bVktTzdHNmhvbUFNZjZzX016dnNMVUJuSTVJUS1LcnBjMzJYbW8xWFNiVk9CMG1IUy02WXBSdDhoWWpJQkJNMXFLUm5UUlVYczVRV19ieEZnZkNreXdhTkl4THozalMxNWxNZm0tRlYzRDczOGc?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.biggo.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Alibaba Survey: Just 18% Put AI Agents in Production as Engineering Gaps Persist - Virtualization Review",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxORUdDcjVOZlpJLWFGWG1VbVFUeTlJcXdzWTNvTFRlUTdxdVFING84LWFCYnotdWVrbmtPVU5MTk03UV9qOHpqVlBRQ3BCUDBnS2RmVFQtMGhUVlEtemtqT1lQcUxMOVRDQlB6bHlGd2ZtQUlfamliUVZMOUVZOWpVYkNsbUk4Sm9Lc3JlS2ZJVlJoNEI5MUg1cGpKLW8zbXQxcllQVV94SWF5Z0tqUnJOUmZUM0FpTWNaZG1mZTN5bS16ZlRXMkFZTWpyN28ySTViY1NpdDYzUzlVX01x?oc=5",
+          "date": "2026-11-30",
+          "domain": "virtualizationreview.com"
+        },
+        {
+          "title": "Over Half of Chinese Companies to Boost AI Spending Next Year, 51job Survey Finds Seven in Ten Still Stuck in AI's 'Shallow End' - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE16bVktTzdHNmhvbUFNZjZzX016dnNMVUJuSTVJUS1LcnBjMzJYbW8xWFNiVk9CMG1IUy02WXBSdDhoWWpJQkJNMXFLUm5UUlVYczVRV19ieEZnZkNreXdhTkl4THozalMxNWxNZm0tRlYzRDczOGc?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.biggo.com"
+        }
+      ],
+      "n_collected": 15,
+      "n_relevant": 15
+    },
+    {
+      "id": "S2",
+      "change": "보류",
+      "direction": "중 → 중",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "기준일 이후에도 미국 전역과 글로벌 지역사회에서 데이터센터 건립 반대 및 지연 사례가 지속적으로 보도되며 관련 리스크가 커지고 있다.",
+      "reason": "데이터센터 지역 반발과 지연이 특정 부문에서 여전히 진행 중이나 시장 전반을 흔드는 새로운 국면으로 전환되지는 않아 영향도는 '중'을 유지한다.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "AI 데이터센터 관련 프로젝트의 차단 및 지연 규모가 확산되고 있다.",
+          "numbers": [
+            "120 Projects, $198B"
+          ],
+          "items": [
+            1,
+            7
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "AI Data Centers: 120 Projects, $198B Blocked or Delayed - shattered.io",
+              "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWnc2SzVLakJScjR3bi1FLWRqaTM1QTh1c19mLXJ1eFhid0lucTI2TzVjTEZUNUdGb1pRVXpfSUZrRmpGSzA3RE9qV0NKVTNZRXo1aklPci13VzJEV1BObXlubXo3YkhEcWJQUFBtQ0dMM3k5aTdVeDVrZkRtQjh5VHE5WDFEMGlDTFdnTDFnVTI3S0o1SWhhMzM3dkM?oc=5",
+              "date": "2026-11-28",
+              "domain": "shattered.io"
+            },
+            {
+              "title": "75 AI Data Centers Blocked or Delayed, $130B at Stake - shattered.io",
+              "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONy16OG15cnV4TkFjd1BRUERCN2xiaVRkQzBpNnlDZG1VbjM2WjExcjBXMFNiNnBzNTZRNXcwaWlYREJxeExDMmUxWDU4UUpmanZrYWpZQlY0Yk1TUVlpMzhxb1lGRnNvLV9UNWtGSlBSSE5TVDdmWGZFMFp3bnZEYzVRWXpWTjdzZUZKRWdRTQ?oc=5",
+              "date": "2026-11-28",
+              "domain": "shattered.io"
+            }
+          ]
+        },
+        {
+          "text": "호주 퀸즈랜드에서 앤트로픽 데이터센터 검토가 일시 중단되었다.",
+          "numbers": [
+            "A$32 Billion"
+          ],
+          "items": [
+            9,
+            13
+          ],
+          "key": false,
+          "status": "확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Australia’s Queensland Pauses Review of Major Anthropic Data Center to Study Impact - Bloomberg.com",
+              "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZHp6bV9iYmhtVGlwV0g0ZEUwLVpsYkM1VzlNSEtUZDlOX2tIdzN5WDV3d0t2VkxWOEYzQmNtUGFDdEZneTQ0M3A1YnZ6TXVxcXZmYnNVejd6WlQtUlF5WHhPU0EwLWVPaENjVGxSQ1R6b3NLMGlfaWZ0MkFkVXE4aWlMbTNJYU5tNHJ6eXV2LTZwVWJYRzJJVHpPNC1LOC1JRUdET19vOGdTMS13UGdDOWdWd2V0bHc?oc=5",
+              "date": "2026-12-01",
+              "domain": "bloomberg.com"
+            },
+            {
+              "title": "Anthropic Shares Climb 6% Pre-Market as Queensland Pauses Review of A$32 Billion Data Center - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBwWVZnb0Eta1ZFQVZqNjFzczRkTzk1Um1FRndhVjVLVHBxV3J0bXMzTHNIVVFUcXJzdVUxZDFGdjFMaTYxV0pCYTVaTDdMS1d5WmI4SVl5QVNPdWJxSDFzSkRLMTIxa1FFdkIxRjIwYllscGEwNXc?oc=5",
+              "date": "2026-11-30",
+              "domain": "finance.biggo.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "AI Data Centers: 120 Projects, $198B Blocked or Delayed - shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNWnc2SzVLakJScjR3bi1FLWRqaTM1QTh1c19mLXJ1eFhid0lucTI2TzVjTEZUNUdGb1pRVXpfSUZrRmpGSzA3RE9qV0NKVTNZRXo1aklPci13VzJEV1BObXlubXo3YkhEcWJQUFBtQ0dMM3k5aTdVeDVrZkRtQjh5VHE5WDFEMGlDTFdnTDFnVTI3S0o1SWhhMzM3dkM?oc=5",
+          "date": "2026-11-28",
+          "domain": "shattered.io"
+        },
+        {
+          "title": "75 AI Data Centers Blocked or Delayed, $130B at Stake - shattered.io",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONy16OG15cnV4TkFjd1BRUERCN2xiaVRkQzBpNnlDZG1VbjM2WjExcjBXMFNiNnBzNTZRNXcwaWlYREJxeExDMmUxWDU4UUpmanZrYWpZQlY0Yk1TUVlpMzhxb1lGRnNvLV9UNWtGSlBSSE5TVDdmWGZFMFp3bnZEYzVRWXpWTjdzZUZKRWdRTQ?oc=5",
+          "date": "2026-11-28",
+          "domain": "shattered.io"
+        },
+        {
+          "title": "Australia’s Queensland Pauses Review of Major Anthropic Data Center to Study Impact - Bloomberg.com",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQZHp6bV9iYmhtVGlwV0g0ZEUwLVpsYkM1VzlNSEtUZDlOX2tIdzN5WDV3d0t2VkxWOEYzQmNtUGFDdEZneTQ0M3A1YnZ6TXVxcXZmYnNVejd6WlQtUlF5WHhPU0EwLWVPaENjVGxSQ1R6b3NLMGlfaWZ0MkFkVXE4aWlMbTNJYU5tNHJ6eXV2LTZwVWJYRzJJVHpPNC1LOC1JRUdET19vOGdTMS13UGdDOWdWd2V0bHc?oc=5",
+          "date": "2026-12-01",
+          "domain": "bloomberg.com"
+        },
+        {
+          "title": "Anthropic Shares Climb 6% Pre-Market as Queensland Pauses Review of A$32 Billion Data Center - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBwWVZnb0Eta1ZFQVZqNjFzczRkTzk1Um1FRndhVjVLVHBxV3J0bXMzTHNIVVFUcXJzdVUxZDFGdjFMaTYxV0pCYTVaTDdMS1d5WmI4SVl5QVNPdWJxSDFzSkRLMTIxa1FFdkIxRjIwYllscGEwNXc?oc=5",
+          "date": "2026-11-30",
+          "domain": "finance.biggo.com"
+        }
+      ],
+      "n_collected": 15,
+      "n_relevant": 11
+    },
+    {
+      "id": "S3",
+      "change": "변화없음",
+      "direction": "변화없음",
+      "level_before": "하",
+      "level_after": "하",
+      "level_change_proposed": false,
+      "summary": "기준일 이후 수집된 기사들은 캐나다의 반도체 인력 부족 대응 및 인도 텔랑가나주의 공학 전공 입학 회복에 관한 내용으로, 브로드컴의 반도체 인재 부족 문제에 직접적인 변화를 주지 않는다.",
+      "reason": "브로드컴의 설계 및 패키징 인력 부족에 직접적인 영향을 미치는 새로운 사건이나 수치가 확인되지 않아 기존 판단을 유지한다.",
+      "verification": "해당없음",
+      "claims": [],
+      "evidence": [],
+      "n_collected": 3,
+      "n_relevant": 0
+    },
+    {
+      "id": "T1",
+      "change": "강화",
+      "direction": "상 → 상",
+      "level_before": "상",
+      "level_after": "상",
+      "level_change_proposed": false,
+      "summary": "맞춤형 가속기(ASIC) 확산 및 커스텀 HBM 베이스 다이 관련 경쟁과 AI 칩 실적 성장이 지속되고 있음을 확인했다.",
+      "reason": "기준 시점의 맞춤형 가속기 확산 흐름이 메모리 디자인 영역(커스텀 HBM) 등으로 확장되며 기존 기조를 더욱 공고히 하고 있다.",
+      "verification": "부분확인",
+      "claims": [
+        {
+          "text": "브로드컴은 미디어텍, 마블과 함께 삼성과 SK하이닉스로부터 메모리 디자인을 가져오기 위한 커스텀 HBM 베이스 다이 추진에 나서고 있다.",
+          "numbers": [],
+          "items": [
+            0,
+            3
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Custom HBM base dies: what Marvell’s design changes - NeoTeo",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMllneXhFN2pudUd6T09PMllLRHFCOEEwUmRSekZaSkctU0Qycm96MDNfUnByTVVlUW80SHcyMVRkbUdka25aQlNBbjh4aVZtMkhjTDIwMGRCM1pzMXM1SHpUSGVmYzBLbUozUTFRa3ZwOFhOWUl2NldRUEsxbFNKYnZiMVA4REZPVDBFSWZSSkdYNG5n?oc=5",
+              "date": "2026-12-01",
+              "domain": "neoteo.com"
+            },
+            {
+              "title": "Custom HBM base dies — MediaTek, Marvell, and Broadcom's push to take memory design from Samsung, SK Hynix - digitimes",
+              "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQT1dZMG96RW5WQUFoaVZoT0ZDUjdXR1g1VHY0YnFxdXVad25fMVdLajJKOHJlLXBYT1pQYVdMTk1aTG54eDlDa3RJR2p2T0J1cGxpdXQ5VGNnZDJjbW05VHFTelk3NlNLclNQVXhhUE1TSDdCaTMtbHd6c0NpcVBPZEtsYzJ2bHNsWnlqNUZTekhsdw?oc=5",
+              "date": "2026-12-01",
+              "domain": "digitimes.com"
+            }
+          ]
+        },
+        {
+          "text": "브로드컴의 AI 칩 매출이 221% 성장을 지속할 수 있는지에 대한 관심과 함께 Q4 FY2026 실적 발표 및 어닝콜이 진행되고 있다.",
+          "numbers": [
+            "221%"
+          ],
+          "items": [
+            1,
+            5
+          ],
+          "key": true,
+          "status": "부분확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "BROADCOM CDR (CAD HEDGED) (AVGO.NE) Q1 FY2026 earnings call transcript - Yahoo Finance",
+              "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY1UwMFdiMHRSS25lR1ZHVUlMV1ZndlFLcmVTV3ZaMklYWkFDWTMxNTZCYVh3QWt1b1ZCMkI3SklMeklmWTFaZE84RHNTNFRhcEVQbGJFY24tZHFBZ25MMjJKb29VX3kzVFA5Z0xIbHpxWGhsNnluVjNyQ3Q4QzBYVmkxYzdaMEJhd0NMcWJvZ3BUam90?oc=5",
+              "date": "2026-12-02",
+              "domain": "finance.yahoo.com"
+            },
+            {
+              "title": "Broadcom Q4 FY2026 Earnings Preview: Can AI Chip Revenue Sustain 221% Growth? - MEXC",
+              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWFBFTVpxUVRXYTlmenRSVFc1SUNrLUFnM2VDckpmZElRclJiU1VUQmRHcGRORThBWXhPelV1dkVTRHFLd2NwYzBjNGNGWG80aWpvMWtQdkVYQ1RaekpOVmpHWmJ1elBxS2NkRXhXcjBIU1R4X01Ga1YxN1VQMkxsa0dqTmRRa3ZUcTlENw?oc=5",
+              "date": "2026-11-30",
+              "domain": "mexc.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Custom HBM base dies: what Marvell’s design changes - NeoTeo",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQMllneXhFN2pudUd6T09PMllLRHFCOEEwUmRSekZaSkctU0Qycm96MDNfUnByTVVlUW80SHcyMVRkbUdka25aQlNBbjh4aVZtMkhjTDIwMGRCM1pzMXM1SHpUSGVmYzBLbUozUTFRa3ZwOFhOWUl2NldRUEsxbFNKYnZiMVA4REZPVDBFSWZSSkdYNG5n?oc=5",
+          "date": "2026-12-01",
+          "domain": "neoteo.com"
+        },
+        {
+          "title": "Custom HBM base dies — MediaTek, Marvell, and Broadcom's push to take memory design from Samsung, SK Hynix - digitimes",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQT1dZMG96RW5WQUFoaVZoT0ZDUjdXR1g1VHY0YnFxdXVad25fMVdLajJKOHJlLXBYT1pQYVdMTk1aTG54eDlDa3RJR2p2T0J1cGxpdXQ5VGNnZDJjbW05VHFTelk3NlNLclNQVXhhUE1TSDdCaTMtbHd6c0NpcVBPZEtsYzJ2bHNsWnlqNUZTekhsdw?oc=5",
+          "date": "2026-12-01",
+          "domain": "digitimes.com"
+        },
+        {
+          "title": "BROADCOM CDR (CAD HEDGED) (AVGO.NE) Q1 FY2026 earnings call transcript - Yahoo Finance",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOY1UwMFdiMHRSS25lR1ZHVUlMV1ZndlFLcmVTV3ZaMklYWkFDWTMxNTZCYVh3QWt1b1ZCMkI3SklMeklmWTFaZE84RHNTNFRhcEVQbGJFY24tZHFBZ25MMjJKb29VX3kzVFA5Z0xIbHpxWGhsNnluVjNyQ3Q4QzBYVmkxYzdaMEJhd0NMcWJvZ3BUam90?oc=5",
+          "date": "2026-12-02",
+          "domain": "finance.yahoo.com"
+        },
+        {
+          "title": "Broadcom Q4 FY2026 Earnings Preview: Can AI Chip Revenue Sustain 221% Growth? - MEXC",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOWFBFTVpxUVRXYTlmenRSVFc1SUNrLUFnM2VDckpmZElRclJiU1VUQmRHcGRORThBWXhPelV1dkVTRHFLd2NwYzBjNGNGWG80aWpvMWtQdkVYQ1RaekpOVmpHWmJ1elBxS2NkRXhXcjBIU1R4X01Ga1YxN1VQMkxsa0dqTmRRa3ZUcTlENw?oc=5",
+          "date": "2026-11-30",
+          "domain": "mexc.com"
+        }
+      ],
+      "n_collected": 9,
+      "n_relevant": 4
+    },
+    {
+      "id": "T2",
+      "change": "보류",
+      "direction": "상용화 가속 → 채택 및 위협 부각",
+      "level_before": "상",
+      "level_after": "상",
+      "level_change_proposed": false,
+      "summary": "AI 네트워크에서 이더넷 채택이 우세해지는 가운데, 광 부품 및 CPO 도입이 관련 시장(광 DSP 등)에 미치는 영향과 위협이 구체적으로 부각되고 있다.",
+      "reason": "이더넷 기반 AI 네트워킹의 우위와 CPO 기술 확산에 따른 시장 재편 압력이 지속되고 있어 영향도 '상'을 유지한다.",
+      "verification": "미확인",
+      "claims": [
+        {
+          "text": "마벨 CEO 매트 머피는 AI 고객들이 UALink 대신 이더넷을 선택했다고 밝혔다.",
+          "numbers": [],
+          "items": [
+            11
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Marvell CEO Matt Murphy says AI customers have picked Ethernet over UALink - Crypto Briefing",
+              "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrSlhDQzRCclZRa2tsazE2c0hkV2xhLTJSWWFLbDNiU0hNSjJrU2ZpeVBHVkFCbzZQdldSQWd5SjVOUXNGN3RqRG1EejhiM2h2V1JhZElDMHBEQnNZLVU0UFRvWjZqX1h2U0FqdzJaMTBZZlllTUdHZg?oc=5",
+              "date": "2026-12-02",
+              "domain": "cryptobriefing.com"
+            }
+          ]
+        },
+        {
+          "text": "서밋 인사이트는 마벨의 광 DSP 비즈니스가 CPO 위협에 직면했다고 경고하며 투자의견을 하향 조정했다.",
+          "numbers": [],
+          "items": [
+            4
+          ],
+          "key": true,
+          "status": "미확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Summit Insights Cuts Marvell to Hold, Warns Optical DSP Business Faces CPO Threat - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB6aWt0N05iSFdhTXRFVlpKS2RuOWV1MUl0dWxkQzh5THlCdDhiT0lfSkVHekx4bFMtYUQ5ZTlRTFNKazNSRWxnbVIyUVI4RlFoSU81eV8wQWs1LUhiRTFnMkZyNmhJVUhYUHhDN0YyYkRNWDRmMlE?oc=5",
+              "date": "2026-12-02",
+              "domain": "finance.biggo.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Marvell CEO Matt Murphy says AI customers have picked Ethernet over UALink - Crypto Briefing",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBrSlhDQzRCclZRa2tsazE2c0hkV2xhLTJSWWFLbDNiU0hNSjJrU2ZpeVBHVkFCbzZQdldSQWd5SjVOUXNGN3RqRG1EejhiM2h2V1JhZElDMHBEQnNZLVU0UFRvWjZqX1h2U0FqdzJaMTBZZlllTUdHZg?oc=5",
+          "date": "2026-12-02",
+          "domain": "cryptobriefing.com"
+        },
+        {
+          "title": "Summit Insights Cuts Marvell to Hold, Warns Optical DSP Business Faces CPO Threat - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFB6aWt0N05iSFdhTXRFVlpKS2RuOWV1MUl0dWxkQzh5THlCdDhiT0lfSkVHekx4bFMtYUQ5ZTlRTFNKazNSRWxnbVIyUVI4RlFoSU81eV8wQWs1LUhiRTFnMkZyNmhJVUhYUHhDN0YyYkRNWDRmMlE?oc=5",
+          "date": "2026-12-02",
+          "domain": "finance.biggo.com"
+        }
+      ],
+      "n_collected": 20,
+      "n_relevant": 3
+    },
+    {
+      "id": "T3",
+      "change": "강화",
+      "direction": "상 (유지)",
+      "level_before": "상",
+      "level_after": "상",
+      "level_change_proposed": false,
+      "summary": "기준일 이후에도 AI 인프라 수요와 북미 CSP의 추가 주문으로 인해 DRAM 시장의 공급 부족 및 매출 급증세가 지속되고 있음을 확인했다.",
+      "reason": "기준 시점의 DRAM 공급 병목 및 가격 상승 추세가 새로운 실적 및 시장 데이터로 한층 더 뒷받침되었기 때문이다.",
+      "verification": "확인",
+      "claims": [
+        {
+          "text": "글로벌 DRAM 산업 매출이 3분기에 북미 CSP들의 추가 주문으로 전분기 대비 24.5% 증가했다.",
+          "numbers": [
+            "24.5%"
+          ],
+          "items": [
+            0
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "원문접근불가",
+          "sources": [
+            {
+              "title": "Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs, Says TrendForce - TrendForce",
+              "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5xMFhVWGNhQW5VOW9KblNGNU5YV0V0blR2RWJlejBoQmo2SDZwM2ZhbkxfYUlRTi1wbmdYYnoyQ2xHdHJ0VmJVN1BTVnV6VzdjWklUTV9ldXFkNnQ5OEVCNXp5SjJ6YVVLa1lScTNnaEY?oc=5",
+              "date": "2026-12-01",
+              "domain": "trendforce.com"
+            }
+          ]
+        },
+        {
+          "text": "AI 인프라 수요가 지속되면서 메모리 칩 붐이 이어지고 공급 부족 상황이 지속되고 있다.",
+          "numbers": [],
+          "items": [
+            10,
+            19
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Analysts differ on how long AI-driven memory chip boom will last - Chosunbiz",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1LNng2NmNwOG5wb3A2ZVdkWVNPa2pLeV83UWc0cDJlVzJNQzhGUnNyQVFDd2t6WEVtQlRXaUtDcktnYVg1LVMtVi1LUWVQUjVKNmM1Q0FsV09FMEhyZDQ5Y3dZcl9fRmRkRkp1aWFOVUVhVE5OZjNjdF9n0gGOAUFVX3lxTE94RnNUY2szV0JrV1FHdWJTMll6VE1QTThGTGlTd182eG94Y1RqVWxhMFF1c25fWV9LWndEZmRHb1R1R3VXZDRfQXlvaFJCVWpFZmxMLXBNVnBzdnQ1N2tRV3lhemZrTzAzV1drNUkzdHBac3RldU84N2VDNVRzSGhKTG13QklCeG53OGVZVnc?oc=5",
+              "date": "2026-11-30",
+              "domain": "biz.chosun.com"
+            },
+            {
+              "title": "AI Infrastructure Demand Holds Strong Into 2027 as Bottlenecks Persist - www.tokenpost.com",
+              "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYdTRIemJ3QlVEOG15V3pXMm5YVGptMzdyQi1LTV9QYm42RVZ3MnFIWXVEZU9mUFVLMGVVd0xnTEFkMkNiQTZhVk0zWExnQjBXUTZtcFBTcFNlOTQ?oc=5",
+              "date": "2026-11-30",
+              "domain": "tokenpost.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs, Says TrendForce - TrendForce",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5xMFhVWGNhQW5VOW9KblNGNU5YV0V0blR2RWJlejBoQmo2SDZwM2ZhbkxfYUlRTi1wbmdYYnoyQ2xHdHJ0VmJVN1BTVnV6VzdjWklUTV9ldXFkNnQ5OEVCNXp5SjJ6YVVLa1lScTNnaEY?oc=5",
+          "date": "2026-12-01",
+          "domain": "trendforce.com"
+        },
+        {
+          "title": "Analysts differ on how long AI-driven memory chip boom will last - Chosunbiz",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1LNng2NmNwOG5wb3A2ZVdkWVNPa2pLeV83UWc0cDJlVzJNQzhGUnNyQVFDd2t6WEVtQlRXaUtDcktnYVg1LVMtVi1LUWVQUjVKNmM1Q0FsV09FMEhyZDQ5Y3dZcl9fRmRkRkp1aWFOVUVhVE5OZjNjdF9n0gGOAUFVX3lxTE94RnNUY2szV0JrV1FHdWJTMll6VE1QTThGTGlTd182eG94Y1RqVWxhMFF1c25fWV9LWndEZmRHb1R1R3VXZDRfQXlvaFJCVWpFZmxMLXBNVnBzdnQ1N2tRV3lhemZrTzAzV1drNUkzdHBac3RldU84N2VDNVRzSGhKTG13QklCeG53OGVZVnc?oc=5",
+          "date": "2026-11-30",
+          "domain": "biz.chosun.com"
+        },
+        {
+          "title": "AI Infrastructure Demand Holds Strong Into 2027 as Bottlenecks Persist - www.tokenpost.com",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYdTRIemJ3QlVEOG15V3pXMm5YVGptMzdyQi1LTV9QYm42RVZ3MnFIWXVEZU9mUFVLMGVVd0xnTEFkMkNiQTZhVk0zWExnQjBXUTZtcFBTcFNlOTQ?oc=5",
+          "date": "2026-11-30",
+          "domain": "tokenpost.com"
+        }
+      ],
+      "n_collected": 20,
+      "n_relevant": 11
+    },
+    {
+      "id": "T4",
+      "change": "강화",
+      "direction": "학습 → 추론 비중 확대 지속",
+      "level_before": "중",
+      "level_after": "중",
+      "level_change_proposed": false,
+      "summary": "기준일 이후 AWS의 AI 추론 칩(Trainium3SR) 공개 및 엔비디아와 세레브라스의 AI 추론 협력 등 시장 전반의 추론 중심 전환 움직임이 더욱 뚜렷해졌다.",
+      "reason": "AI 추론 시장 확대를 향한 구체적인 제품 출시와 협업 사례가 다수 보도되어 기존 기준 판단을 더욱 공고히 한다.",
+      "verification": "확인",
+      "claims": [
+        {
+          "text": "AWS와 엔비디아, 그리고 세레브라스 등 주요 기업들이 AI 추론 시장을 겨냥한 신제품(Trainium3SR 등) 출시와 파트너십(Cerebras-NVIDIA 추론 협력)을 본격화하고 있다.",
+          "numbers": [],
+          "items": [
+            1,
+            4,
+            7,
+            10,
+            11,
+            13
+          ],
+          "key": true,
+          "status": "확인",
+          "number_check": "수치없음",
+          "sources": [
+            {
+              "title": "Cerebras Racks Own High-Speed Inference While AMD Scales $8.55B in Data-Center Sales - 24/7 Wall St.",
+              "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZnZja0ZSRjVBSmZSblJSbWVGOW5FSzRDUkhXSDFqVEhHemJrU3FrbkUyYUxDTlVKOUpnTmpCZzUzQlZrbGNHU3RTZWJRdktqS2NpMTFuNGhLRDZjQVNHUFA5a2NXZ0h2TE95LWhObzB3WWFvQXlhVTlkNnRDbWs5QjFpNDhrRkFKTVFpa2x3dGxfcVRNSDBLaERlWDFWNlpPXzd2VWJDYm5VVndwbjd3MVBTTktqR1ZwaWNrYkt4dHFuY291aVE?oc=5",
+              "date": "2026-12-02",
+              "domain": "247wallst.com"
+            },
+            {
+              "title": "[News] AWS Unveils SRAM-Based Trainium3SR, Deepening Competition with Cerebras as NVIDIA Expands Ties - TrendForce",
+              "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRGpLQTZrbC1uc0E5aE95NjZ4QVNKSm5LLV9mUFhsS1hndDU3Tk51eDBGNmpvOTBLYklqM0dtS1N0MUxHMXZmUndfb2U0VlY2SjlYSWF3bnc2c3ZKZlNjdTZ5d2ZPMkZpV3JRR2NPVkhqelYtSmI0UWxZR3RHaGZmREJMMUdXNHpPbGo5VFZ0NXgwYWF0RDYtc0JDaXRQZ2h4bEE2WmtoMDhFV1l4SnN5MVdVME5Td3JYVUE5UEpILTFocnJWU3J6NTZHVVJDd0NVOEFKVnVkS2hUUQ?oc=5",
+              "date": "2026-12-02",
+              "domain": "trendforce.com"
+            },
+            {
+              "title": "Cerebras and NVIDIA Split the Work of AI Inference - The Defiant",
+              "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNYUZaWnNNbjR3N3RCdnotYzhONkJuR3NkOHEzajBCZDJ5b3YtVW53cnc5cDFOeVVScHpWb3dwY2lzRFZaZHhtVGsyeXVfUWxuRGNqYXJRVk84VzNSN2wzeHZNdUt1emJNQklJVE1fQm14bU9mU2NjMjdCcng2WEdDUnZaMlJCQXVhWkwwcQ?oc=5",
+              "date": "2026-12-01",
+              "domain": "thedefiant.io"
+            },
+            {
+              "title": "Cerebras and NVIDIA team up to split AI inference across their chips - Superpower Daily",
+              "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSGdQOHhGX29BQ0hqN2ZHaUozUFpMLTNOOE5sMGk5RWpDT0dscTNfT2c4SWo2RHcwME83RGNVRkpGOXE0aU1RV0g4VHU5U2Fic0RPcTY1OFA4ek8wZk5LaUhaNEtlN1EzMzNyYzRjNXJuZnhXZzdpd2drd0RuNXllMk8wU1NVN3JTcnBvbmpyTnFQVDBOQjN5dkNiVUdXRkxQcVU5Vw?oc=5",
+              "date": "2026-12-01",
+              "domain": "superpowerdaily.com"
+            },
+            {
+              "title": "Nvidia, Cerebras Sign Multiyear Inference Pact Tying GB300 Racks to Wafer-Scale Chips - BigGo Finance",
+              "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAxZTFXRk51Rl83ZVF4VFN5aWw1ZG1lU0pDOEZwN252aUxueDNBdTBhTzZKUTBEMnNSVllfSDc5bmp3Q01JXzhYTVkzQkJJZ1hxY01ldnpSNTNmNVJiTGN3dEd6bE94RE5kaUhJZm9lSjBqRDItS0E?oc=5",
+              "date": "2026-12-01",
+              "domain": "finance.biggo.com"
+            },
+            {
+              "title": "Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements - About Amazon",
+              "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBKSUZ5cDZpRVNkLWRVUGd4NjY3bGdtYndfMVh6RE9sOU1BT21jb1RLQ2cwQzl3QXJaRTFfUmlVWjMxQTBBTTlPUWRsRnN6Rk9ibjJRYndtOEFSeERtellIYUhfdHV3bk5pM3JPLVZNeGpWdE10Y0F3eXlR?oc=5",
+              "date": "2026-12-01",
+              "domain": "aboutamazon.com"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "title": "Cerebras Racks Own High-Speed Inference While AMD Scales $8.55B in Data-Center Sales - 24/7 Wall St.",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOZnZja0ZSRjVBSmZSblJSbWVGOW5FSzRDUkhXSDFqVEhHemJrU3FrbkUyYUxDTlVKOUpnTmpCZzUzQlZrbGNHU3RTZWJRdktqS2NpMTFuNGhLRDZjQVNHUFA5a2NXZ0h2TE95LWhObzB3WWFvQXlhVTlkNnRDbWs5QjFpNDhrRkFKTVFpa2x3dGxfcVRNSDBLaERlWDFWNlpPXzd2VWJDYm5VVndwbjd3MVBTTktqR1ZwaWNrYkt4dHFuY291aVE?oc=5",
+          "date": "2026-12-02",
+          "domain": "247wallst.com"
+        },
+        {
+          "title": "[News] AWS Unveils SRAM-Based Trainium3SR, Deepening Competition with Cerebras as NVIDIA Expands Ties - TrendForce",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPRGpLQTZrbC1uc0E5aE95NjZ4QVNKSm5LLV9mUFhsS1hndDU3Tk51eDBGNmpvOTBLYklqM0dtS1N0MUxHMXZmUndfb2U0VlY2SjlYSWF3bnc2c3ZKZlNjdTZ5d2ZPMkZpV3JRR2NPVkhqelYtSmI0UWxZR3RHaGZmREJMMUdXNHpPbGo5VFZ0NXgwYWF0RDYtc0JDaXRQZ2h4bEE2WmtoMDhFV1l4SnN5MVdVME5Td3JYVUE5UEpILTFocnJWU3J6NTZHVVJDd0NVOEFKVnVkS2hUUQ?oc=5",
+          "date": "2026-12-02",
+          "domain": "trendforce.com"
+        },
+        {
+          "title": "Cerebras and NVIDIA Split the Work of AI Inference - The Defiant",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNYUZaWnNNbjR3N3RCdnotYzhONkJuR3NkOHEzajBCZDJ5b3YtVW53cnc5cDFOeVVScHpWb3dwY2lzRFZaZHhtVGsyeXVfUWxuRGNqYXJRVk84VzNSN2wzeHZNdUt1emJNQklJVE1fQm14bU9mU2NjMjdCcng2WEdDUnZaMlJCQXVhWkwwcQ?oc=5",
+          "date": "2026-12-01",
+          "domain": "thedefiant.io"
+        },
+        {
+          "title": "Cerebras and NVIDIA team up to split AI inference across their chips - Superpower Daily",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSGdQOHhGX29BQ0hqN2ZHaUozUFpMLTNOOE5sMGk5RWpDT0dscTNfT2c4SWo2RHcwME83RGNVRkpGOXE0aU1RV0g4VHU5U2Fic0RPcTY1OFA4ek8wZk5LaUhaNEtlN1EzMzNyYzRjNXJuZnhXZzdpd2drd0RuNXllMk8wU1NVN3JTcnBvbmpyTnFQVDBOQjN5dkNiVUdXRkxQcVU5Vw?oc=5",
+          "date": "2026-12-01",
+          "domain": "superpowerdaily.com"
+        },
+        {
+          "title": "Nvidia, Cerebras Sign Multiyear Inference Pact Tying GB300 Racks to Wafer-Scale Chips - BigGo Finance",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFAxZTFXRk51Rl83ZVF4VFN5aWw1ZG1lU0pDOEZwN252aUxueDNBdTBhTzZKUTBEMnNSVllfSDc5bmp3Q01JXzhYTVkzQkJJZ1hxY01ldnpSNTNmNVJiTGN3dEd6bE94RE5kaUhJZm9lSjBqRDItS0E?oc=5",
+          "date": "2026-12-01",
+          "domain": "finance.biggo.com"
+        },
+        {
+          "title": "Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements - About Amazon",
+          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBKSUZ5cDZpRVNkLWRVUGd4NjY3bGdtYndfMVh6RE9sOU1BT21jb1RLQ2cwQzl3QXJaRTFfUmlVWjMxQTBBTTlPUWRsRnN6Rk9ibjJRYndtOEFSeERtellIYUhfdHV3bk5pM3JPLVZNeGpWdE10Y0F3eXlR?oc=5",
+          "date": "2026-12-01",
+          "domain": "aboutamazon.com"
+        }
+      ],
+      "n_collected": 15,
+      "n_relevant": 6
+    }
+  ],
+  "unchecked": [],
+  "propagation": {
+    "swot": [
+      {
+        "id": "T2",
+        "note": "대만 중심의 첨단 공정 지정학적 리스크와 미·중 규제 심화에 대응하여 공급망 다변화 및 리스크 헤지 전략을 보수적으로 적용한다."
+      }
+    ],
+    "candidates": [
+      {
+        "id": "C1",
+        "before": "우선 검토",
+        "after": "우선 검토",
+        "note": "AI 인프라 확장 및 CPO 기술 연계성은 유지되나, 지정학적 및 규제 리스크의 보수적 반영으로 안정성 모니터링 강화 필요."
+      },
+      {
+        "id": "C2",
+        "before": "조건부",
+        "after": "조건부",
+        "note": "맞춤형 ASIC 및 칩렛 수요는 견조하나, 대만 첨단 공정 집중 및 지정학 리스크로 인해 보수적 접근 유지."
+      },
+      {
+        "id": "C3",
+        "before": "탐색",
+        "after": "탐색",
+        "note": "데이터센터 액체 냉각 시장의 성장은 지속되나 브로드컴의 자체 기술 연계성 부족 및 외부 공급망 변동성을 감안해 탐색 단계 유지."
+      },
+      {
+        "id": "C4",
+        "before": "유보",
+        "after": "유보",
+        "note": "전력 분야 성장 모멘텀 정체 및 연결성 약화로 유보적 입장을 고수함."
+      }
+    ],
+    "ahp": {
+      "affected_criteria": {
+        "risk": [
+          "P1",
+          "P3",
+          "P4",
+          "P5",
+          "T3"
+        ],
+        "market": [
+          "P4",
+          "E1",
+          "T1",
+          "T4"
+        ],
+        "fit": [
+          "T1"
+        ],
+        "feasibility": [
+          "T3"
+        ]
+      },
+      "adjustments": [
+        {
+          "candidate": "C2",
+          "criterion": "risk",
+          "delta": -0.05,
+          "reason": "대만 지정학 및 첨단 공정 리스크(P1)가 강화되어 대만 의존도가 높은 칩렛 및 첨단 패키징 기반 사업의 리스크 요인이 가중됨."
+        },
+        {
+          "candidate": "C1",
+          "criterion": "risk",
+          "delta": -0.05,
+          "reason": "대만 지정학적 리스크(P1) 및 대중국 수출 통제 관련 규제 불확실성이 확장되면서 리스크 관리 필요성 증대."
+        }
+      ],
+      "rank_before": [
+        [
+          "C1",
+          0.755
+        ],
+        [
+          "C2",
+          0.635
+        ],
+        [
+          "C3",
+          0.5
+        ],
+        [
+          "C4",
+          0.41
+        ]
+      ],
+      "rank_after": [
+        [
+          "C1",
+          0.75
+        ],
+        [
+          "C2",
+          0.63
+        ],
+        [
+          "C3",
+          0.5
+        ],
+        [
+          "C4",
+          0.41
+        ]
+      ],
+      "sensitivity": {
+        "top": "C1",
+        "stability": 1.0,
+        "flips": []
+      }
+    },
+    "strategy": "대만 지정학적 집중과 첨단 공정 리스크의 심화, 그리고 대중국 수출 통제 확대 등 부정적 외부 변화를 보수적으로 반영하여 신사업 후보의 리스크 평가를 하향 조정한다. 특히 AI 인프라 수요와 맞춤형 ASIC 확산세에 대응하면서도, 공급망 다변화와 규제 준수를 최우선으로 하는 리스크 관리 중심의 사업 포트폴리오 재편을 추진한다."
+  },
+  "proposed_ahp_scores": {
+    "C1": {
+      "market": 0.8,
+      "fit": 0.9,
+      "tech": 0.7,
+      "feasibility": 0.6,
+      "risk": 0.55
+    },
+    "C2": {
+      "market": 0.8,
+      "fit": 0.6,
+      "tech": 0.6,
+      "feasibility": 0.5,
+      "risk": 0.45
+    },
+    "C3": {
+      "market": 0.7,
+      "fit": 0.3,
+      "tech": 0.4,
+      "feasibility": 0.5,
+      "risk": 0.6
+    },
+    "C4": {
+      "market": 0.6,
+      "fit": 0.2,
+      "tech": 0.3,
+      "feasibility": 0.4,
+      "risk": 0.6
+    }
+  },
+  "metrics": {
+    "sources": 45,
+    "verified": 8,
+    "partial": 5,
+    "unverified": 10,
+    "reversals": 0,
+    "level_up_proposed": 2,
+    "strengthened": 7,
+    "held": 3,
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "llm_calls": 17,
+    "tokens_in": 47347,
+    "tokens_out": 5092
+  }
+}
