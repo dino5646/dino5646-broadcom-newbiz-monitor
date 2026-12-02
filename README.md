@@ -21,9 +21,10 @@
 ## 설치 (처음 한 번)
 
 1. 이 저장소를 GitHub에 올립니다.
-2. **Settings → Secrets and variables → Actions → New repository secret**: `ANTHROPIC_API_KEY` 등록
-   (키는 console.anthropic.com 에서 발급, claude.ai 구독과 별도 결제)
-3. (선택) **Variables** 탭에 `CLAUDE_MODEL` 등록. 비우면 `claude-sonnet-5-5`
+2. **Settings → Secrets and variables → Actions → New repository secret**: `GEMINI_API_KEY` 등록
+   (Google AI Studio 에서 무료 발급, 결제 등록 불필요. 무료 티어는 분당 호출 수가 작아 1회 실행에 수 분 걸림)
+3. (선택) **Variables** 탭에 `GEMINI_MODEL` 등록. 비우면 `gemini-flash-latest` → 안 되면 다음 후보 모델로 자동 전환.
+   Claude API를 쓰려면 `GEMINI_API_KEY` 대신 `ANTHROPIC_API_KEY` 를 등록
 4. **Settings → Pages**: Source = `Deploy from a branch`, Branch = `main`, 폴더 = `/docs` → 대시보드 공개
 5. **Actions** 탭에서 `환경 변화 감지` → `Run workflow` → `dry_run` 체크로 먼저 시험
 
@@ -48,9 +49,11 @@
 | AI 판정 vs 조원 검토 일치율 | 검토 이슈 댓글 |
 | AHP 1위 유지 비율 (가중치 ±10%) | `propagation.ahp.sensitivity` |
 | 델파이 수렴도(Kendall W), AHP·조원 평가와 순위 상관 | `data/delphi/*.json` |
-| LLM 호출 수·토큰 (비용) | `metrics.llm_calls`, `tokens_in/out` |
+| 사용 모델, LLM 호출 수·토큰 | `metrics.llm_model`, `llm_calls`, `tokens_in/out` |
 
 ## 한계
+
+- 무료 Gemini 티어는 입력 내용이 Google 서비스 개선에 쓰일 수 있음. 공개 뉴스만 다루므로 문제없지만 비공개 자료는 넣지 말 것.
 
 - 특허(KIPRIS) 갱신은 아직 수동(분기별). KIPRIS Plus API 키를 받으면 수집 모듈에 추가 가능.
 - 유료 기사는 원문 수치 확인이 안 될 수 있어 `원문접근불가`로 표시됩니다.
