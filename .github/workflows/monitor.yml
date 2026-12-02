@@ -20,6 +20,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,6 +36,7 @@ jobs:
           ONLY: ${{ inputs.only }}
           DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
           TZ: Asia/Seoul
+          PYTHONUNBUFFERED: "1"
         run: python src/main.py
       - name: 결과 커밋
         if: ${{ !inputs.dry_run }}
