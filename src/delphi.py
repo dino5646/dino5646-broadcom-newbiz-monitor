@@ -26,7 +26,8 @@ PANEL = [
     ("고객", "하이퍼스케일러 데이터센터 인프라 구매 책임자. 실제 도입 의향, 전력·운영 비용, 공급사 종속을 중시한다."),
     ("반론", "의도적 반대 검토자. 각 후보가 실패할 이유를 가장 먼저 찾는다."),
 ]
-CRIT_KO = {"market": "시장성", "fit": "브로드컴 역량 적합성", "tech": "기술 경쟁력", "feasibility": "실행 가능성", "risk": "위험 (높을수록 위험이 낮음)"}
+CRIT_KO = {"market": "시장 규모 및 성장잠재력", "fit": "역량 적합성", "competition": "경쟁 강도 (점수가 높을수록 경쟁 압력이 낮아 유리)",
+           "investment": "선투자 부담 (점수가 높을수록 부담이 낮아 유리)"}
 
 
 def kendall_w(rankings):
@@ -62,9 +63,9 @@ def context(cfg):
     if rnd:
         env = "\n".join(f"- {f['id']}: {f['change']} {f.get('direction', '')} — {f['summary']}"
                         for f in rnd["factors"] if f["change"] not in ("변화없음",))
-    cands = "\n".join(f"- {c['id']} {c['name']}: 현재 판단 {c['judgment']} (특허 성장 {c['growth']}, 브로드컴 연결 {c['link']}) / {c['evidence']}"
-                      for c in cfg["candidates"])
-    return f"기업: {cfg['meta']['company']}\n신사업 후보:\n{cands}\n\n최근 환경 변화({rnd['round_date'] if rnd else '-'}):\n{env or '- 없음'}"
+    cands = "\n".join(f"- {c['id']} {c['name']}: {c['scope']}" for c in cfg["candidates"])
+    tech = "\n".join(f"- {t['name']}: {t['judgment']} ({t['evidence']})" for t in cfg.get("tech_areas", []))
+    return f"기업: {cfg['meta']['company']}\n신사업 대안:\n{cands}\n\n특허분석 기술영역 판단:\n{tech}\n\n최근 환경 변화({rnd['round_date'] if rnd else '-'}):\n{env or '- 없음'}"
 
 
 def ask_round(cfg, persona, desc, rnd_no, summary, mine):
@@ -79,18 +80,33 @@ def ask_round(cfg, persona, desc, rnd_no, summary, mine):
 너의 역할: {persona} — {desc}
 라운드 {rnd_no}. {task}
 각 후보를 기준별 1~9점으로 평가하라. 기준: {crit}
-JSON: {{"ratings": {{"C1": {{"market": 7, "fit": 8, "tech": 6, "feasibility": 5, "risk": 5, "pro": "...", "con": "...", "changed_because": ""}}}}}}"""
+모든 대안({', '.join(c['id'] for c in cfg['candidates'])})을 빠짐없이 평가한다. 찬반 근거는 각 한 문장으로 짧게 쓴다.
+JSON: {{"ratings": {{"N1": {{"market": 7, "fit": 8, "competition": 6, "investment": 5, "pro": "...", "con": "...", "changed_because": ""}}}}}}"""
 
     def dry():
         import random
         rng = random.Random(f"{persona}{rnd_no}")
-        base = {"C1": 7, "C2": 6, "C3": 5, "C4": 4}
+        base = {c["id"]: 7 - i // 3 for i, c in enumerate(cfg["candidates"])}
         spread = 2 if rnd_no == 1 else 1
         return {"ratings": {c: {**{k: max(1, min(9, b + rng.randint(-spread, spread))) for k in CRIT_KO},
                                 "pro": "시험", "con": "시험", "changed_because": ""} for c, b in base.items()}}
 
-    return ask_json(f"너는 델파이 패널의 '{persona}' 위원이다. 한국어로 근거를 쓴다.", user, dry,
-                    max_tokens=2500, temperature=0.7 if rnd_no == 1 else 0.4)["ratings"]
+    raw = ask_json(f"너는 델파이 패널의 '{persona}' 위원이다. 한국어로 근거를 쓴다.", user, dry,
+                    max_tokens=5000, temperature=0.7 if rnd_no == 1 else 0.4).get("ratings", {})
+    # 빠진 대안·기준이나 숫자가 아닌 값은 중립값 5로 채운다(누락 건수는 기록)
+    out, missing = {}, 0
+    for c in cfg["candidates"]:
+        r = raw.get(c["id"], {}) or {}
+        row = {}
+        for k in CRIT_KO:
+            try:
+                row[k] = max(1, min(9, float(r[k])))
+            except (KeyError, TypeError, ValueError):
+                row[k], missing = 5, missing + 1
+        out[c["id"]] = {**row, "pro": r.get("pro", ""), "con": r.get("con", ""), "changed_because": r.get("changed_because", "")}
+    if missing:
+        print(f"[delphi] {persona} 라운드 {rnd_no}: 누락 {missing}개를 중립값으로 채움", flush=True)
+    return out
 
 
 def summarize(cfg, all_ratings, w):
@@ -111,7 +127,7 @@ def human_compare(cfg, w, ai_median):
         return None
     by = {}
     with open(path, encoding="utf-8") as f:
-        for row in csv.DictReader(f):  # rater,candidate,market,fit,tech,feasibility,risk
+        for row in csv.DictReader(f):  # rater,candidate,market,fit,competition,investment
             by.setdefault(row["candidate"], []).append(overall({k: float(row[k]) for k in w}, w))
     hum = {c: st.median(v) for c, v in by.items() if c in ai_median}
     if len(hum) < 2:

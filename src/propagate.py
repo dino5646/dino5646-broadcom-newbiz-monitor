@@ -51,41 +51,54 @@ def propagate(cfg, factor_results):
     before = ahp_rank(ahp["criteria"], ahp["scores"])
     lines = "\n".join(f"- {r['id']} {by_id[r['id']]['name']}: {r['change']} ({r['direction']}) — {r['summary']} [검증:{r['verification']}]"
                       for r in changed) or "- (변화 없음)"
-    cands = "\n".join(f"- {c['id']} {c['name']}: {c['judgment']} (성장 {c['growth']}, 연결 {c['link']}) 근거: {c['evidence']}"
-                      for c in cfg["candidates"])
+    ko = ahp.get("criteria_ko", {})
+    cands = "\n".join(f"- {c['id']} {c['name']} (AHP {c['ahp_weight'] * 100:.2f}%): {c['scope']}" for c in cfg["candidates"])
+    local = "\n".join(f"- {c}: " + ", ".join(f"{k} {v * 100:.1f}%" for k, v in sc.items()) for c, sc in ahp["scores"].items())
     user = f"""기업: {cfg['meta']['company']}
 이번 회차에 바뀐 외부 요인:
 {lines}
 
-영향받는 후보: {cand_hit}
-영향받는 AHP 기준: {ahp_hit}  (기준: {list(ahp['criteria'])})
-현재 후보 판단:
+영향받는 사업 대안: {cand_hit}
+영향받는 AHP 기준: {ahp_hit}
+AHP 기준(가중치): {', '.join(f"{k}={ko.get(k, k)} {w * 100:.1f}%" for k, w in ahp['criteria'].items())}
+사업 대안(현재 AHP 종합 가중치):
 {cands}
-현재 AHP 점수(0~1): {ahp['scores']}
+기준별 대안 가중치(각 기준 안에서 합 100%):
+{local}
 
 다음 JSON으로 답하라. 근거가 '확인' 또는 '부분확인'인 변화만 반영하고, 조정은 보수적으로 한다.
-{{"score_adjustments": [{{"candidate": "C1", "criterion": "risk", "delta": -0.1, "reason": "..."}}],
-  "candidate_updates": [{{"id": "C1", "after": "우선 검토|조건부|탐색|유보", "note": "..."}}],
+score_adjustments 의 change 는 해당 대안의 기준별 가중치를 상대적으로 몇 % 바꿀지(-0.2~+0.2)다.
+경쟁 강도·선투자 부담은 부담이 커지면 가중치가 낮아진다(음수).
+{{"score_adjustments": [{{"candidate": "N1", "criterion": "market", "change": 0.1, "reason": "..."}}],
+  "candidate_updates": [{{"id": "N1", "after": "유지|상향 검토|하향 검토", "note": "..."}}],
   "swot_notes": [{{"id": "T2", "note": "..."}}],
   "strategy": "전략 수정 방향 2~3문장(한국어)"}}"""
 
     def dry():
         return {"score_adjustments": [], "candidate_updates": [
-            {"id": c["id"], "after": c["judgment"], "note": "시험 모드: 유지"} for c in cfg["candidates"]],
+            {"id": c, "after": "유지", "note": f"시험 모드: 관련 요인 {v}"} for c, v in cand_hit.items()],
             "swot_notes": [{"id": s, "note": f"관련 요인 {v}"} for s, v in swot_hit.items()],
             "strategy": "시험 모드: 전략 유지."}
 
-    sugg = ask_json("너는 신사업 전략 담당자다. 외부 변화가 신사업 후보 평가에 주는 영향을 보수적으로 반영한다.",
-                    user, dry, max_tokens=1800)
+    sugg = ask_json("너는 신사업 전략 담당자다. 외부 변화가 신사업 대안의 AHP 평가에 주는 영향을 보수적으로 반영한다.",
+                    user, dry, max_tokens=2200)
 
+    # 기준별 대안 가중치를 상대적으로 조정한 뒤, 각 기준 안에서 다시 합 1이 되도록 정규화한다(AHP 구조 유지)
     new_scores = copy.deepcopy(ahp["scores"])
     applied = []
     for a in sugg.get("score_adjustments", []):
         c, k = a.get("candidate"), a.get("criterion")
         if c in new_scores and k in new_scores[c]:
-            d = max(-0.1, min(0.1, float(a.get("delta", 0))))
-            new_scores[c][k] = round(min(1.0, max(0.0, new_scores[c][k] + d)), 3)
-            applied.append({**a, "delta": d})
+            try:
+                d = max(-0.2, min(0.2, float(a.get("change", a.get("delta", 0)))))
+            except (TypeError, ValueError):
+                continue
+            new_scores[c][k] *= (1 + d)
+            applied.append({**a, "change": d})
+    for k in ahp["criteria"]:
+        tot = sum(new_scores[c][k] for c in new_scores)
+        for c in new_scores:
+            new_scores[c][k] = round(new_scores[c][k] / tot, 5)
     after = ahp_rank(ahp["criteria"], new_scores)
     before_cand = {c["id"]: c["judgment"] for c in cfg["candidates"]}
 
@@ -96,8 +109,8 @@ def propagate(cfg, factor_results):
         "ahp": {
             "affected_criteria": ahp_hit,
             "adjustments": applied,
-            "rank_before": [[c, round(v, 3)] for c, v in before],
-            "rank_after": [[c, round(v, 3)] for c, v in after],
+            "rank_before": [[c, round(v, 4)] for c, v in before],
+            "rank_after": [[c, round(v, 4)] for c, v in after],
             "sensitivity": sensitivity(ahp["criteria"], new_scores),
         },
         "strategy": sugg.get("strategy", ""),

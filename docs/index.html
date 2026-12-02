@@ -56,8 +56,11 @@
   <h2>전략 수정 방향</h2>
   <div class="strategy" id="strategy"></div>
 
-  <h2>신사업 후보 현황</h2>
+  <h2>특허분석 기술영역 판단</h2>
   <div class="cands" id="cands"></div>
+
+  <h2>AHP 사업 대안 순위 (회차 반영)</h2>
+  <div class="scroll"><table id="ahp"></table></div>
 
   <h2>AI 델파이 수렴도</h2>
   <div id="delphi" class="muted">델파이 결과가 아직 없습니다.</div>
@@ -91,11 +94,20 @@ Promise.all([J('data/baseline.json'), J('data/history.json'), J('data/delphi_lat
     document.getElementById('strategy').textContent = r.propagation?.strategy || '-';
     const upd = Object.fromEntries((r.propagation?.candidates || []).map(c => [c.id, c]));
     const col = { '우선 검토': 'var(--terra)', '조건부': 'var(--ochre)', '탐색': 'var(--teal)', '유보': 'var(--sub)' };
-    document.getElementById('cands').innerHTML = cfg.candidates.map(c => {
-      const u = upd[c.id], j = u?.after || c.judgment;
-      return `<div class="cand"><h3>${esc(c.name)}</h3><div class="j" style="color:${col[j] || 'inherit'}">${j}${u && u.before !== u.after ? ` <span class="v">(이전 ${u.before})</span>` : ''}</div>
-        <div class="muted">성장 ${c.growth} · 연결 ${c.link}</div><div style="font-size:13px;margin-top:6px">${esc(u?.note || c.evidence)}</div></div>`;
-    }).join('');
+    const cn = Object.fromEntries(cfg.candidates.map(c => [c.id, c.name]));
+    document.getElementById('cands').innerHTML = (cfg.tech_areas || []).map(t => `<div class="cand"><h3>${esc(t.name)}</h3>
+      <div class="j" style="color:${col[t.judgment] || 'inherit'}">${t.judgment}</div><div style="font-size:13px;margin-top:6px">${esc(t.evidence)}</div>
+      <div class="muted" style="margin-top:4px">연결 사업 대안: ${t.alternatives.length ? t.alternatives.map(a => a + ' ' + esc(cn[a])).join(', ') : '없음'}</div></div>`).join('');
+    const after = Object.fromEntries((r.propagation?.ahp?.rank_after || []).map(([c, v]) => [c, v]));
+    const ranked = [...cfg.candidates].sort((x, y) => y.ahp_weight - x.ahp_weight);
+    const newRank = Object.keys(after).length ? Object.fromEntries(Object.entries(after).sort((x, y) => y[1] - x[1]).map(([c], i) => [c, i + 1])) : {};
+    document.getElementById('ahp').innerHTML = '<tr><th>기준 순위</th><th>사업 대안</th><th class="c">AHP 가중치</th><th class="c">이번 회차 반영 후</th><th>이번 회차 메모</th></tr>' +
+      ranked.map((c, i) => {
+        const a = after[c.id], nr = newRank[c.id], u = upd[c.id];
+        const moved = nr && nr !== i + 1 ? ` <span class="chip ${nr < i + 1 ? '강화' : '반전'}">${nr}위</span>` : '';
+        return `<tr><td class="c">${i + 1}</td><td><b>${c.id}</b> ${esc(c.name)}<div class="v">${esc(c.scope)}</div></td><td class="c">${(c.ahp_weight * 100).toFixed(2)}%</td>
+          <td class="c">${a ? (a * 100).toFixed(2) + '%' + moved : '<span class="v">-</span>'}</td><td style="font-size:13px">${u ? `<b>${esc(u.after)}</b> ${esc(u.note)}` : ''}</td></tr>`;
+      }).join('');
   };
   pick.onchange = () => show(+pick.value); show(hist.length - 1);
 
