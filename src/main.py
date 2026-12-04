@@ -35,7 +35,9 @@ def main():
         p = prev_map.get(f["id"])
         if p and p["change"] not in ("변화없음", "보류"):
             f["state"] += f" / 직전 회차({prev['round_date']}): {p['change']} {p.get('direction', '')} — {p['summary']}"
-            f["level"] = p["level_after"]
+            # 검증되지 않은 영향도 변경 제안은 다음 회차의 기준으로 넘기지 않는다
+            if not p.get("level_change_proposed") or p.get("verification") in ("확인", "부분확인"):
+                f["level"] = p["level_after"]
 
     items = collect(cfg, since)
     results, n_src = [], set()
