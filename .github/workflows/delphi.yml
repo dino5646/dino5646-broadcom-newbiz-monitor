@@ -6,6 +6,11 @@ on:
       rounds:
         description: "라운드 수"
         default: "3"
+      panel:
+        description: "패널 구성"
+        type: choice
+        options: [mixed, single]
+        default: mixed
       dry_run:
         description: "시험 모드 (API 호출 안 함)"
         type: boolean
@@ -27,6 +32,10 @@ jobs:
       - name: 델파이 실행
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL_A: ${{ vars.GROQ_MODEL_A }}
+          GROQ_MODEL_B: ${{ vars.GROQ_MODEL_B }}
+          DELPHI_MODE: ${{ inputs.panel }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
