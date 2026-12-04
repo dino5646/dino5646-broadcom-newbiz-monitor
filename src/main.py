@@ -17,6 +17,7 @@ from judge import judge_factor  # noqa: E402
 from llm import USAGE  # noqa: E402
 from propagate import propagate  # noqa: E402
 from report import markdown, publish  # noqa: E402
+from scenario import run as run_scenario  # noqa: E402
 from verify import verify_factor  # noqa: E402
 
 
@@ -60,6 +61,7 @@ def main():
         print(f"[judge] {f['id']}: {change} / 검증 {verification}", flush=True)
 
     prop = propagate(cfg, results)
+    scen = run_scenario(cfg, since)
     allc = [c for r in results for c in r["claims"]]
     rnd = {
         "round_date": rdate, "since": since, "mode": "dry-run" if os.environ.get("DRY_RUN") == "1" else "auto",
@@ -67,6 +69,7 @@ def main():
         "unchecked": [f["id"] for f in cfg["pest"] if f["id"] not in {x["id"] for x in factors}],
         "propagation": {k: v for k, v in prop.items() if k != "new_scores"},
         "proposed_ahp_scores": prop["new_scores"],
+        "scenario": scen,
         "metrics": {
             "sources": len(n_src),
             "verified": sum(c["status"] == "확인" for c in allc),

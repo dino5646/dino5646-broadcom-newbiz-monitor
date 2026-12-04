@@ -22,14 +22,19 @@ PROVIDER = "gemini" if GEMINI_KEY else ("claude" if ANTHROPIC_KEY else "none")
 GEMINI_MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-3.6-flash", "gemini-flash-latest"] if m]
 CLAUDE_MODEL = os.environ.get("CLAUDE_MODEL") or "claude-sonnet-5-5"
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GROQ_KEY = os.environ.get("GROQ_API_KEY", "")
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MIN_INTERVAL = float(os.environ.get("GROQ_MIN_INTERVAL", "20"))  # 무료 티어 분당 8,000토큰 대비
 MIN_INTERVAL = float(os.environ.get("LLM_MIN_INTERVAL", "7"))  # 초. 무료 티어 분당 한도 대비
 
 USAGE = {"provider": PROVIDER, "model": "", "calls": 0, "input_tokens": 0, "output_tokens": 0}
 _last_call = [0.0]
+_last_groq = [0.0]
 _client = None
 
 
 def _extract_json(text):
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)  # 추론 모델의 생각 부분 제거
     m = re.search(r"```(?:json)?\s*(\{.*\}|\[.*\])\s*```", text, re.S)
     raw = m.group(1) if m else text[text.find("{"): text.rfind("}") + 1]
     return json.loads(raw)
@@ -103,13 +108,60 @@ def _claude(system, user, max_tokens, temperature):
     return "".join(b.text for b in msg.content if b.type == "text")
 
 
-def ask_json(system, user, dry, max_tokens=2000, temperature=0.2):
+def _groq(model, system, user, max_tokens, temperature):
+    """Groq 무료 티어(gpt-oss, qwen 등). 이종 모델 델파이에서 Gemini와 다른 계열의 모델로 쓴다."""
+    headers = {"Authorization": f"Bearer {GROQ_KEY}", "Content-Type": "application/json"}
+    extra = {"reasoning_effort": "low"} if "gpt-oss" in model else {}
+    last = "응답 없음"
+    for attempt in range(4):
+        wait = GROQ_MIN_INTERVAL - (time.time() - _last_groq[0])
+        if wait > 0:
+            time.sleep(wait)
+        _last_groq[0] = time.time()
+        body = {"model": model, "temperature": temperature, "max_tokens": max_tokens,
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}], **extra}
+        try:
+            r = requests.post(GROQ_URL, headers=headers, json=body, timeout=120)
+        except requests.RequestException as e:
+            last = f"네트워크 오류 {e}"
+            continue
+        last = f"{r.status_code} {r.text[:300]}"
+        print(f"[llm] groq {model} {r.status_code}", flush=True)
+        if r.status_code == 200:
+            data = r.json()
+            u = data.get("usage", {}) or {}
+            USAGE["input_tokens"] += u.get("prompt_tokens", 0)
+            USAGE["output_tokens"] += u.get("completion_tokens", 0)
+            return data["choices"][0]["message"].get("content") or ""
+        if r.status_code in (401, 403):
+            raise RuntimeError(f"Groq API 키 오류(GROQ_API_KEY 확인): {last}")
+        if r.status_code == 400 and extra and "reasoning" in r.text:
+            extra = {}  # 이 모델이 추론 설정을 받지 않으면 빼고 다시
+            continue
+        if r.status_code in (400, 404):
+            raise RuntimeError(f"Groq 모델 오류({model}): {last}")
+        if r.status_code == 429:
+            m = re.search(r"try again in ([\d.]+)s", r.text)
+            time.sleep(min(90, float(m.group(1)) + 2) if m else 30)
+            continue
+        time.sleep(10)
+    raise RuntimeError(f"Groq 호출 실패({model}): {last}")
+
+
+def ask_json(system, user, dry, max_tokens=2000, temperature=0.2, provider=None, model=None):
+    """provider="groq" 와 model 을 주면 그 모델로, 아니면 기본 공급자(Gemini)로 부른다."""
     if DRY_RUN:
         return dry() if callable(dry) else dry
-    if PROVIDER == "none":
-        raise RuntimeError("API 키가 없습니다. 저장소 Secrets 에 GEMINI_API_KEY 를 등록하세요.")
     system = system + "\n반드시 JSON 하나만 출력한다. 설명 문장은 JSON 밖에 쓰지 않는다."
-    call = _gemini if PROVIDER == "gemini" else _claude
+    if provider == "groq":
+        if not GROQ_KEY:
+            raise RuntimeError("GROQ_API_KEY 가 없습니다. 저장소 Secrets 에 등록하세요.")
+        def call(sy, us, mt, te):
+            return _groq(model, sy, us, mt, te)
+    elif PROVIDER == "none":
+        raise RuntimeError("API 키가 없습니다. 저장소 Secrets 에 GEMINI_API_KEY 를 등록하세요.")
+    else:
+        call = _gemini if PROVIDER == "gemini" else _claude
     last_err = None
     for _ in range(2):
         text = call(system, user, max_tokens, temperature)

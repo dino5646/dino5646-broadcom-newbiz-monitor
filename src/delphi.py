@@ -26,6 +26,17 @@ PANEL = [
     ("고객", "하이퍼스케일러 데이터센터 인프라 구매 책임자. 실제 도입 의향, 전력·운영 비용, 공급사 종속을 중시한다."),
     ("반론", "의도적 반대 검토자. 각 후보가 실패할 이유를 가장 먼저 찾는다."),
 ]
+# 이종 모델 델파이: DELPHI_MODE=mixed 이면 관점마다 다른 계열의 모델을 배정해 '같은 모델끼리 동조'를 줄인다
+DELPHI_MODE = os.environ.get("DELPHI_MODE", "single")
+GROQ_A = os.environ.get("GROQ_MODEL_A") or "openai/gpt-oss-120b"
+GROQ_B = os.environ.get("GROQ_MODEL_B") or "qwen/qwen3.8-27b"
+MIXED = {"기술": (None, "gemini"), "재무": ("groq", GROQ_A), "규제": ("groq", GROQ_B), "고객": (None, "gemini"), "반론": ("groq", GROQ_A)}
+
+
+def model_of(persona):
+    return MIXED[persona] if DELPHI_MODE == "mixed" else (None, "gemini")
+
+
 CRIT_KO = {"market": "시장 규모 및 성장잠재력", "fit": "역량 적합성", "competition": "경쟁 강도 (점수가 높을수록 경쟁 압력이 낮아 유리)",
            "investment": "선투자 부담 (점수가 높을수록 부담이 낮아 유리)"}
 
@@ -91,8 +102,9 @@ JSON: {{"ratings": {{"N1": {{"market": 7, "fit": 8, "competition": 6, "investmen
         return {"ratings": {c: {**{k: max(1, min(9, b + rng.randint(-spread, spread))) for k in CRIT_KO},
                                 "pro": "시험", "con": "시험", "changed_because": ""} for c, b in base.items()}}
 
-    raw = ask_json(f"너는 델파이 패널의 '{persona}' 위원이다. 한국어로 근거를 쓴다.", user, dry,
-                    max_tokens=5000, temperature=0.7 if rnd_no == 1 else 0.4).get("ratings", {})
+    prov, mdl = model_of(persona)
+    raw = ask_json(f"너는 델파이 패널의 '{persona}' 위원이다. 한국어로 근거를 쓴다.", user, dry, provider=prov, model=mdl,
+                    max_tokens=5000 if prov is None else 4000, temperature=0.7 if rnd_no == 1 else 0.4).get("ratings", {})
     # 빠진 대안·기준이나 숫자가 아닌 값은 중립값 5로 채운다(누락 건수는 기록)
     out, missing = {}, 0
     for c in cfg["candidates"]:
@@ -158,12 +170,13 @@ def main():
     ahp = [c for c, _ in ahp_rank(w, cfg["ahp"]["scores"])]
     out = {
         "date": today(), "mode": "dry-run" if DRY_RUN else "auto", "panel": [p for p, _ in PANEL], "rounds": history,
+        "panel_mode": DELPHI_MODE, "panel_models": {p: model_of(p)[1] for p, _ in PANEL},
         "final_rank": sorted(ai_median, key=lambda c: -ai_median[c]), "ahp_rank": ahp,
         "ahp_spearman": spearman(to_rank(ai_median), {c: i + 1 for i, c in enumerate(ahp)}),
         "human": human_compare(cfg, w, ai_median),
     }
     if not DRY_RUN:  # 시험 모드 결과는 저장하지 않는다
-        save_json(ROOT / "data" / "delphi" / f"{out['date']}.json", out)
+        save_json(ROOT / "data" / "delphi" / f"{out['date']}-{DELPHI_MODE}.json", out)
         save_json(ROOT / "docs" / "data" / "delphi_latest.json", out)
     print(f"[delphi] 최종 순위 {out['final_rank']} / AHP 순위 {ahp} / 순위상관 {out['ahp_spearman']}")
     if out["human"]:

@@ -689,5 +689,171 @@
       "evidence": "전력 분야 71→64건",
       "alternatives": []
     }
-  ]
+  ],
+  "scenario": {
+    "source": "11조 시나리오 분석 보고서 (기준 시점 2026년 11월 중순). 축·선행지표·적합도·조건부 실행 표를 그대로 옮김",
+    "axes": {
+      "D1": {
+        "name": "AI 설비투자 사이클",
+        "states": [
+          "지속",
+          "조정"
+        ]
+      },
+      "D3": {
+        "name": "통상·공급망 환경",
+        "states": [
+          "안정",
+          "경색"
+        ]
+      }
+    },
+    "baseline_position": "S1과 S2의 경계 (설비투자 증가는 확인, 통상은 완화·심화 신호 공존)",
+    "scenarios": {
+      "S1": {
+        "name": "확장 지속",
+        "D1": "지속",
+        "D3": "안정"
+      },
+      "S2": {
+        "name": "제약 속 성장",
+        "D1": "지속",
+        "D3": "경색"
+      },
+      "S3": {
+        "name": "수요 조정",
+        "D1": "조정",
+        "D3": "안정"
+      },
+      "S4": {
+        "name": "이중 압박",
+        "D1": "조정",
+        "D3": "경색"
+      },
+      "M": {
+        "name": "혼합 (투자 지속, 관세 제한적, 중국 배제만 발생)",
+        "D1": "지속",
+        "D3": "혼합"
+      }
+    },
+    "indicators": [
+      {
+        "id": "I1",
+        "axis": "D1",
+        "name": "빅테크 분기 설비투자 가이던스",
+        "signal": "수요를 이유로 연간 가이던스 하향이 2개사 이상에서 나옴 (용량 인도 지연에 따른 하향은 제외)",
+        "queries": [
+          "capex guidance cut Microsoft Alphabet Amazon Meta",
+          "hyperscaler lowers capital expenditure guidance"
+        ]
+      },
+      {
+        "id": "I2",
+        "axis": "D1",
+        "name": "반도체 재고일수 (IDM·팹리스)",
+        "signal": "2012~2020년 평균 79일에서 멀어지며 상승",
+        "queries": [
+          "semiconductor inventory days rising",
+          "chip inventory glut 2027"
+        ]
+      },
+      {
+        "id": "I3",
+        "axis": "D1",
+        "name": "저등급 AI 인프라 기업(오라클·코어위브) 신용",
+        "signal": "신용등급 하향, 조달 금리 상승",
+        "queries": [
+          "Oracle credit rating downgrade AI debt",
+          "CoreWeave credit rating bond yield"
+        ]
+      },
+      {
+        "id": "I4",
+        "axis": "D1",
+        "name": "브로드컴 AI 매출 증가율",
+        "signal": "전분기 대비 증가율이 가이던스에 미달",
+        "queries": [
+          "Broadcom AI revenue guidance quarter",
+          "Broadcom earnings AI semiconductor revenue"
+        ]
+      },
+      {
+        "id": "I5",
+        "axis": "D3",
+        "name": "232조 2단계 세율·범위",
+        "signal": "대만산 칩 전반을 포함",
+        "queries": [
+          "Section 232 semiconductor tariff phase two Taiwan chips"
+        ]
+      },
+      {
+        "id": "I6",
+        "axis": "D3",
+        "name": "미-대만 협정 발효",
+        "signal": "발효 지연·무산",
+        "queries": [
+          "US Taiwan trade agreement ratification semiconductors"
+        ]
+      },
+      {
+        "id": "I7",
+        "axis": "D3",
+        "name": "중국 국유 데이터센터의 브로드컴 장비 지침",
+        "signal": "사용 축소 지침 발표",
+        "queries": [
+          "China state data center Broadcom switch guidance reduce",
+          "Sasac Broadcom switches domestic"
+        ]
+      }
+    ],
+    "fit": {
+      "N1": {
+        "S1": 4,
+        "S2": 3,
+        "S3": 2,
+        "S4": 2,
+        "M": 3
+      },
+      "N2": {
+        "S1": 4,
+        "S2": 3,
+        "S3": 2,
+        "S4": 2,
+        "M": 4
+      },
+      "N3": {
+        "S1": 4,
+        "S2": 3,
+        "S3": 1,
+        "S4": 1,
+        "M": 4
+      },
+      "N4": {
+        "S1": 3,
+        "S2": 2,
+        "S3": 2,
+        "S4": 2,
+        "M": 3
+      }
+    },
+    "actions": [
+      {
+        "when": "D1 지속",
+        "do": "N1·N2를 확대한다. N3는 보증 규모·잔존가치 조건을 확인한 투자등급 고객 계약만 진행한다"
+      },
+      {
+        "when": "I1 발생",
+        "do": "N3의 새 보증 약정을 멈춘다. N2는 고객 신용을 확인한 건만 착수한다. N1은 개발을 유지하고 양산 시점을 늦춘다"
+      },
+      {
+        "when": "I5 발생",
+        "do": "N2·N3 계약에 원가 전가 조건을 넣는다"
+      },
+      {
+        "when": "I7 발생",
+        "do": "N1의 매출 계획에서 중국 물량을 뺀다. N1과 N2 중에서는 N2를 먼저 검토한다(혼합 상태 결과)"
+      }
+    ],
+    "note": "시나리오 적합도는 N1~N4만 평가됨. N5~N11은 시나리오 분석 이후 추가된 대안이라 적합도 없음"
+  }
 }

@@ -32,7 +32,17 @@ def markdown(cfg, rnd):
         s = a["sensitivity"]
         L.append(f"- 민감도: 가중치 ±10% 흔들 때 1위({s['top']}) 유지 비율 {int(s['stability'] * 100)}%"
                  + (f", 뒤집히는 경우: {', '.join(s['flips'])}" if s["flips"] else ""))
-    L += ["", f"**전략 수정 방향:** {p.get('strategy', '')}", "", "## 3. 근거", ""]
+    L += ["", f"**전략 수정 방향:** {p.get('strategy', '')}"]
+    sc = rnd.get("scenario")
+    if sc:
+        L += ["", "## 2-1. 시나리오 조기경보", "",
+              f"- 현재 위치: **{sc['scenario']} {sc['scenario_name']}** (설비투자 축 {sc['D1']}, 통상 축 {sc['D3']}) · 기준선: {sc['baseline_position']}",
+              "", "| 선행지표 | 신호 | 방향 | 검증 | 요약 |", "|---|---|---|---|---|"]
+        L += [f"| {i['id']} {i['name']} | {i['status']} | {i['toward']} | {i['verification']} | {i['summary']} |" for i in sc["indicators"]]
+        if sc["fit_now"]:
+            L.append("- 이 시나리오의 적합도(시나리오 보고서): " + ", ".join(f"{n} {v}점" for n, v in sc["fit_now"].items()))
+        L += [f"- 실행 지침: {a}" for a in sc["actions"]]
+    L += ["", "## 3. 근거", ""]
     for f in rnd["factors"]:
         ev = f.get("evidence", [])
         if ev:

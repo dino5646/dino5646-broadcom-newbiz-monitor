@@ -56,6 +56,9 @@
   <h2>전략 수정 방향</h2>
   <div class="strategy" id="strategy"></div>
 
+  <h2>시나리오 조기경보</h2>
+  <div id="scen" class="muted">이번 회차에는 시나리오 점검 결과가 없습니다 (다음 자동 실행부터 표시).</div>
+
   <h2>특허분석 기술영역 판단</h2>
   <div class="cands" id="cands"></div>
 
@@ -92,6 +95,20 @@ Promise.all([J('data/baseline.json'), J('data/history.json'), J('data/delphi_lat
         <td class="c">${f.level_before === f.level_after ? f.level_before : f.level_before + ' → <b>' + f.level_after + '</b>'}</td><td class="c">${f.verification}</td>
         <td>${esc(f.summary)}<ul class="ev">${(f.evidence || []).map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a> <span class="v">${esc(e.domain)} ${esc(e.date)}</span></li>`).join('')}</ul></td></tr>`).join('');
     document.getElementById('strategy').textContent = r.propagation?.strategy || '-';
+    const sc = r.scenario, box = document.getElementById('scen');
+    if (sc) {
+      const cell = (id, nm) => `<td class="c" style="padding:14px;${sc.scenario === id ? 'background:var(--light);font-weight:700;color:var(--teal)' : ''}">${id}<br><span style="font-size:12px">${nm}</span></td>`;
+      const tone = { '발생': '반전', '부분': '신규', '미발생': '변화없음' };
+      box.className = '';
+      box.innerHTML = `<div class="cands"><div class="cand"><div class="muted" style="margin-bottom:6px">현재 위치: <b style="color:var(--teal)">${esc(sc.scenario)} ${esc(sc.scenario_name)}</b> · 설비투자 ${esc(sc.D1)} · 통상 ${esc(sc.D3)}</div>
+        <table><tr><th></th><th class="c">통상 안정</th><th class="c">통상 경색</th></tr>
+        <tr><th>투자 지속</th>${cell('S1', '확장 지속')}${cell('S2', '제약 속 성장')}</tr>
+        <tr><th>투자 조정</th>${cell('S3', '수요 조정')}${cell('S4', '이중 압박')}</tr></table>
+        ${sc.scenario === 'M' ? '<div class="muted" style="margin-top:6px">혼합 M: 투자 지속 · 관세 제한적 · 중국 배제만 발생</div>' : ''}
+        <div style="font-size:13px;margin-top:8px">${sc.actions.map(a => '· ' + esc(a)).join('<br>')}</div></div>
+        <div class="cand" style="grid-column:span 2"><table><tr><th>선행지표</th><th class="c">신호</th><th class="c">검증</th><th>요약</th></tr>
+        ${sc.indicators.map(i => `<tr><td>${i.id} ${esc(i.name)}</td><td class="c"><span class="chip ${tone[i.status] || ''}">${esc(i.status)}</span></td><td class="c v">${esc(i.verification)}</td><td style="font-size:13px">${esc(i.summary)}</td></tr>`).join('')}</table></div></div>`;
+    } else { box.className = 'muted'; box.textContent = '이번 회차에는 시나리오 점검 결과가 없습니다 (다음 자동 실행부터 표시).'; }
     const upd = Object.fromEntries((r.propagation?.candidates || []).map(c => [c.id, c]));
     const col = { '우선 검토': 'var(--terra)', '조건부': 'var(--ochre)', '탐색': 'var(--teal)', '유보': 'var(--sub)' };
     const cn = Object.fromEntries(cfg.candidates.map(c => [c.id, c.name]));
