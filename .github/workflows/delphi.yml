@@ -16,6 +16,11 @@ on:
         type: boolean
         default: false
 
+# 두 워크플로가 동시에 저장소에 기록하다 충돌하지 않도록 한 번에 하나씩 실행
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
@@ -50,4 +55,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data docs/data
           git commit -m "AI 델파이 $(TZ=Asia/Seoul date +%F)" || echo "변경 없음"
+          git pull --rebase origin main || true
           git push
