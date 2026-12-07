@@ -45,7 +45,7 @@ def main():
         its = items.get(f["id"], [])
         j = judge_factor(cfg, f, its, since)
         rel = [its[i] for i in j.get("relevant_items", []) if 0 <= i < len(its)]
-        claims, verification, change = verify_factor(cfg, j, its)
+        claims, verification, change = verify_factor(cfg, j, its, since)
         ev = {s["url"]: s for c in claims for s in c["sources"]}
         # 영향도 변경은 근거가 '확인' 또는 '부분확인'일 때만 제안한다 (미확인 근거로 등급을 바꾸지 않음)
         lvl, blocked = j.get("level_after", f["level"]), False
@@ -81,6 +81,10 @@ def main():
             "level_up_proposed": sum(r["level_change_proposed"] for r in results),
             "strengthened": sum(r["change"] == "강화" for r in results),
             "held": sum(r["change"] == "보류" for r in results),
+            "number_mismatch": sum(c.get("number_check") in ("불일치", "일부불일치") for c in allc),
+            "number_checked": sum(c.get("number_check") in ("일치", "불일치", "일부불일치") for c in allc),
+            "stale": sum(c.get("date_check") == "기준일이전" for c in allc),
+            "originals_opened": sum(bool(c.get("originals")) for c in allc),
             "llm_provider": USAGE["provider"], "llm_model": USAGE["model"], "llm_calls": USAGE["calls"], "tokens_in": USAGE["input_tokens"], "tokens_out": USAGE["output_tokens"],
         },
     }

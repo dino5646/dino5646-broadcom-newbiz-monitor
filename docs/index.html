@@ -90,7 +90,7 @@ Promise.all([J('data/baseline.json'), J('data/history.json'), J('data/delphi_lat
   pick.innerHTML = hist.map((r, i) => `<option value="${i}">${r.round_date}</option>`).reverse().join('');
   const show = i => {
     const r = hist[i];
-    document.getElementById('detail').innerHTML = '<tr><th>요인</th><th>변화</th><th>영향도</th><th>검증</th><th>요약과 근거</th></tr>' +
+    document.getElementById('detail').innerHTML = '<tr><th>요인</th><th>추세</th><th>영향도</th><th>검증</th><th>요약과 근거</th></tr>' +
       r.factors.filter(f => f.change !== '변화없음').map(f => `<tr><td>${f.id} ${esc(name[f.id])}</td><td>${cell(f)} <span class="v">${esc(f.direction)}</span></td>
         <td class="c">${f.level_before === f.level_after ? f.level_before : f.level_before + ' → <b>' + f.level_after + '</b>'}</td><td class="c">${f.verification}</td>
         <td>${esc(f.summary)}<ul class="ev">${(f.evidence || []).map(e => `<li><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.title)}</a> <span class="v">${esc(e.domain)} ${esc(e.date)}</span></li>`).join('')}</ul></td></tr>`).join('');

@@ -37,8 +37,9 @@
       "level": "중",
       "state": "중국, 국유 데이터센터의 브로드컴 스위치 사용 조사(2026-09 보도)",
       "queries": [
-        "China Broadcom switch state data center",
-        "China semiconductor self-sufficiency AI networking"
+        "China state data center Broadcom switch",
+        "China domestic chips data center switches",
+        "ko:중국 국산 반도체 데이터센터 브로드컴"
       ],
       "links": {
         "swot": [
@@ -60,7 +61,9 @@
       "level": "중",
       "state": "첨단 반도체 대상 25% 관세(좁은 범위)",
       "queries": [
-        "Section 232 semiconductor tariff"
+        "Section 232 semiconductor tariff",
+        "chip tariffs Taiwan exemption",
+        "ko:반도체 관세 232조"
       ],
       "links": {
         "swot": [
@@ -82,7 +85,8 @@
       "state": "완화 기조 (기준일 시점)",
       "queries": [
         "AI chip export controls China rule",
-        "Commerce Department AI chip export"
+        "Commerce Department AI chip export",
+        "ko:미국 AI 칩 수출통제 중국"
       ],
       "links": {
         "swot": [
@@ -107,7 +111,9 @@
       "level": "중",
       "state": "합의 진행",
       "queries": [
-        "US Taiwan trade agreement semiconductors investment"
+        "US Taiwan trade agreement semiconductors investment",
+        "Taiwan tariff deal chips",
+        "ko:대만 미국 무역협정 반도체"
       ],
       "links": {
         "swot": [
@@ -616,43 +622,92 @@
   },
   "domains": {
     "tier1": [
-      "sec.gov",
-      "broadcom.com",
-      "investors.broadcom.com",
+      "abc.xyz",
+      "aboutamazon.com",
       "bis.doc.gov",
+      "blogs.microsoft.com",
+      "broadcom.com",
       "commerce.gov",
+      "digitimes.com",
       "federalregister.gov",
       "iea.org",
-      "whitehouse.gov",
-      "ustr.gov",
-      "trendforce.com",
+      "imf.org",
+      "investor.fb.com",
+      "investor.marvell.com",
+      "investors.broadcom.com",
+      "investors.micron.com",
+      "ir.aboutamazon.com",
+      "marvell.com",
+      "moodys.com",
+      "news.samsung.com",
+      "newsroom.bankofamerica.com",
       "nvidia.com",
-      "newsroom.bankofamerica.com"
+      "nvidianews.nvidia.com",
+      "oecd.org",
+      "oracle.com",
+      "sec.gov",
+      "semi.org",
+      "sia-online.org",
+      "spglobal.com",
+      "trendforce.com",
+      "ustr.gov",
+      "whitehouse.gov"
     ],
     "tier2": [
-      "reuters.com",
-      "bloomberg.com",
-      "ft.com",
-      "wsj.com",
-      "cnbc.com",
-      "techcrunch.com",
-      "nikkei.com",
+      "anandtech.com",
+      "apnews.com",
       "asia.nikkei.com",
-      "theinformation.com",
-      "datacenterdynamics.com",
-      "servethehome.com",
-      "hpcwire.com",
-      "eetimes.com",
-      "theregister.com",
-      "digitimes.com",
-      "yna.co.kr",
-      "hankyung.com",
-      "mk.co.kr",
+      "axios.com",
+      "barrons.com",
+      "biz.chosun.com",
+      "bloomberg.com",
+      "business-standard.com",
+      "caixinglobal.com",
       "chosun.com",
-      "sedaily.com",
+      "cnbc.com",
+      "datacenterdynamics.com",
+      "donga.com",
+      "economist.com",
+      "edaily.co.kr",
+      "eetimes.com",
       "etnews.com",
-      "thelec.kr"
-    ]
+      "fierce-network.com",
+      "focustaiwan.tw",
+      "ft.com",
+      "hani.co.kr",
+      "hankyung.com",
+      "hpcwire.com",
+      "investing.com",
+      "joongang.co.kr",
+      "koreaherald.com",
+      "koreatimes.co.kr",
+      "lightreading.com",
+      "marketwatch.com",
+      "mk.co.kr",
+      "mt.co.kr",
+      "news1.kr",
+      "newsis.com",
+      "nextplatform.com",
+      "nikkei.com",
+      "nytimes.com",
+      "reuters.com",
+      "scmp.com",
+      "sedaily.com",
+      "semianalysis.com",
+      "servethehome.com",
+      "taipeitimes.com",
+      "techcrunch.com",
+      "theinformation.com",
+      "thelec.kr",
+      "thelec.net",
+      "theregister.com",
+      "tomshardware.com",
+      "washingtonpost.com",
+      "wsj.com",
+      "yna.co.kr",
+      "zdnet.co.kr"
+    ],
+    "note": "v2: 원래 기사 주소 기준으로 판정. AI 자동 생성 요약 사이트(재배포·집계)는 목록에 넣지 않아 '기타'로 둔다"
   },
   "tech_areas": [
     {
@@ -743,8 +798,9 @@
         "name": "빅테크 분기 설비투자 가이던스",
         "signal": "수요를 이유로 연간 가이던스 하향이 2개사 이상에서 나옴 (용량 인도 지연에 따른 하향은 제외)",
         "queries": [
-          "capex guidance cut Microsoft Alphabet Amazon Meta",
-          "hyperscaler lowers capital expenditure guidance"
+          "capex guidance hyperscaler 2027",
+          "Microsoft Alphabet Amazon Meta capital expenditure outlook",
+          "ko:빅테크 설비투자 가이던스"
         ]
       },
       {
@@ -773,8 +829,9 @@
         "name": "브로드컴 AI 매출 증가율",
         "signal": "전분기 대비 증가율이 가이던스에 미달",
         "queries": [
-          "Broadcom AI revenue guidance quarter",
-          "Broadcom earnings AI semiconductor revenue"
+          "Broadcom earnings AI revenue guidance",
+          "Broadcom fourth quarter results AI semiconductor",
+          "ko:브로드컴 실적 AI 매출"
         ]
       },
       {
@@ -783,7 +840,9 @@
         "name": "232조 2단계 세율·범위",
         "signal": "대만산 칩 전반을 포함",
         "queries": [
-          "Section 232 semiconductor tariff phase two Taiwan chips"
+          "Section 232 semiconductor tariff",
+          "semiconductor tariffs Taiwan chips rate",
+          "ko:반도체 232조 관세 대만"
         ]
       },
       {
@@ -792,7 +851,9 @@
         "name": "미-대만 협정 발효",
         "signal": "발효 지연·무산",
         "queries": [
-          "US Taiwan trade agreement ratification semiconductors"
+          "US Taiwan trade agreement",
+          "Taiwan US tariff agreement ratification",
+          "ko:대만 미국 무역협정 발효"
         ]
       },
       {
@@ -801,8 +862,9 @@
         "name": "중국 국유 데이터센터의 브로드컴 장비 지침",
         "signal": "사용 축소 지침 발표",
         "queries": [
-          "China state data center Broadcom switch guidance reduce",
-          "Sasac Broadcom switches domestic"
+          "China Broadcom switches state-owned",
+          "China guidance replace foreign networking equipment",
+          "ko:중국 국유기업 브로드컴 스위치"
         ]
       }
     ],

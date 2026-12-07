@@ -59,8 +59,11 @@ def collect(cfg, since):
     for f in cfg["pest"]:
         items = []
         for q in f["queries"]:
-            items += google_news(q, since)
-            items += gdelt(q, since)
+            if q.startswith("ko:"):  # 한국어 기사는 한국판 구글뉴스에서만 찾는다
+                items += google_news(q[3:], since, lang="ko")
+            else:
+                items += google_news(q, since)
+                items += gdelt(q, since)
             time.sleep(1)
         seen, uniq = set(), []
         for it in items:

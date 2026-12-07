@@ -1,17 +1,15 @@
-"""② 검증: LLM이 낸 주장을 출처 수·신뢰도와 원문 수치로 다시 확인한다.
+"""② 검증: LLM이 낸 주장을 출처 수·신뢰도, 원문 수치, 원문 게시일로 다시 확인한다.
 
 판정 규칙
 - 확인     : 1차 출처(정부·기업·조사기관) 1곳 이상, 또는 서로 다른 매체 2곳 이상(그중 주요 언론 1곳 이상)
 - 부분확인 : 주요 언론 1곳, 또는 기타 매체 2곳 이상
 - 미확인   : 기타 매체 1곳뿐
-수치 검사: 근거 기사 원문을 열어 수치 문자열이 실제로 있는지 본다(열리지 않으면 '원문 접근불가').
-  원문에 수치가 없으면(불일치) 출처 판정을 한 단계 낮춘다.
+원문 확인(v2): 구글뉴스 경유 주소를 원래 기사로 풀어서 연다.
+- 숫자 대조: 원문에 수치가 없으면(불일치) 판정을 한 단계 낮춘다.
+- 날짜 확인: 근거 원문이 모두 기준일 이전에 게시된 기사면 '기준일이전'으로 보고 미확인 처리한다.
 핵심 주장이 모두 미확인이면 요인 판정을 '보류'로 내린다.
 """
-import re
-
-import requests
-
+from article import fetch, number_found, _norm
 from common import DRY_RUN, tier_of
 
 RANK = {"확인": 3, "부분확인": 2, "미확인": 1}
@@ -27,41 +25,45 @@ def claim_status(domains, cfg):
     return "미확인"
 
 
-def _norm(s):
-    return re.sub(r"[\s,]", "", s.lower())
-
-
-def number_check(numbers, urls):
-    if not numbers:
-        return "수치없음"
+def check_sources(numbers, sources, since):
+    """원문을 열어 (수치 결과, 날짜 결과, 원문 정보 목록)을 돌려준다."""
     if DRY_RUN:
-        return "시험모드"
-    texts = []
-    for u in [u for u in urls if "news.google.com" not in u][:3]:  # 구글뉴스 링크는 리다이렉트라 원문이 아님
-        try:
-            r = requests.get(u, timeout=15, headers={"User-Agent": "Mozilla/5.0"})
-            if r.ok:
-                texts.append(_norm(re.sub(r"<[^>]+>", " ", r.text)))
-        except requests.RequestException:
-            pass
-    if not texts:
-        return "원문접근불가"
-    hits = [any(_norm(n) in t for t in texts) for n in numbers]
-    if all(hits):
-        return "일치"
-    return "일부불일치" if any(hits) else "불일치"
+        return ("시험모드" if numbers else "수치없음"), "시험모드", []
+    pages = [p for p in (fetch(s["url"]) for s in sources[:3]) if p]
+    if not pages:
+        return ("원문접근불가" if numbers else "수치없음"), "원문접근불가", []
+    if numbers:
+        texts = [_norm(p["text"]) for p in pages]
+        hits = [any(number_found(n, t) for t in texts) for n in numbers]
+        nc = "일치" if all(hits) else ("일부불일치" if any(hits) else "불일치")
+    else:
+        nc = "수치없음"
+    dates = [p["date"] for p in pages if p["date"]]
+    if not dates:
+        dc = "게시일불명"
+    elif since and all(d < since for d in dates):
+        dc = "기준일이전"  # 옛 기사가 새 소식처럼 다시 노출된 경우
+    else:
+        dc = "기준일이후"
+    info = [{"url": p["url"], "domain": p["domain"], "published": p["date"]} for p in pages]
+    return nc, dc, info
 
 
-def verify_factor(cfg, judged, items):
+def verify_factor(cfg, judged, items, since=None):
     out_claims, statuses = [], []
     for c in judged.get("claims", []):
         idx = [i for i in c.get("items", []) if 0 <= i < len(items)]
         src = [items[i] for i in idx]
         st = claim_status([s["domain"] for s in src], cfg)
-        nc = number_check(c.get("numbers", []), [s["url"] for s in src])
-        if nc == "불일치":  # 원문에 수치가 없으면 한 단계 낮춘다(유료벽 등으로 본문 일부만 보일 수 있어 완전 배제는 안 함)
+        nc, dc, info = check_sources(c.get("numbers", []), src, since)
+        # 원래 기사 주소를 알게 됐으면, 매체 신뢰도는 원래 매체 기준으로 다시 본다
+        real_domains = [i["domain"] for i in info] or [s["domain"] for s in src]
+        st = max(st, claim_status(real_domains, cfg), key=lambda s: RANK[s])
+        if nc == "불일치":  # 원문에 수치가 없으면 한 단계 낮춘다(유료벽으로 본문 일부만 보일 수 있어 완전 배제는 안 함)
             st = {"확인": "부분확인", "부분확인": "미확인"}.get(st, st)
-        out_claims.append({**c, "status": st, "number_check": nc,
+        if dc == "기준일이전":
+            st = "미확인"
+        out_claims.append({**c, "status": st, "number_check": nc, "date_check": dc, "originals": info,
                            "sources": [{k: s[k] for k in ("title", "url", "date", "domain")} for s in src]})
         if c.get("key", True):
             statuses.append(st)

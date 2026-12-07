@@ -74,14 +74,15 @@ def run(cfg, since):
         else:
             items, seen = [], set()
             for q in ind["queries"]:
-                for it in google_news(q, since) + gdelt(q, since):
+                found = google_news(q[3:], since, lang="ko") if q.startswith("ko:") else google_news(q, since) + gdelt(q, since)
+                for it in found:
                     k = it["title"].lower()[:80]
                     if it["url"] and k not in seen and (not it["date"] or it["date"] >= since):
                         seen.add(k)
                         items.append(it)
             items = items[:15]
         j = judge_indicator(ind, items, since)
-        claims, verification, _ = verify_factor(cfg, j, items)
+        claims, verification, _ = verify_factor(cfg, j, items, since)
         ev = {s["url"]: s for c in claims for s in c["sources"]}
         res.append({"id": ind["id"], "axis": ind["axis"], "name": ind["name"], "status": j.get("status", "미발생"),
                     "toward": j.get("toward", "중립"), "summary": j.get("summary", ""), "verification": verification,

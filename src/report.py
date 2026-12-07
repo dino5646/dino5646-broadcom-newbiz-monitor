@@ -11,7 +11,8 @@ def markdown(cfg, rnd):
          "", f"- 수집 기간: {rnd['since']} 이후 · 실행 방식: {rnd['mode']}",
          f"- 지표: 출처 {rnd['metrics']['sources']}개 · 확인 {rnd['metrics']['verified']} · 부분확인 {rnd['metrics']['partial']} · "
          f"미확인 {rnd['metrics']['unverified']} · 반전 {rnd['metrics']['reversals']} · 영향도 변경 제안 {rnd['metrics']['level_up_proposed']}",
-         "", "## 1. 요인별 판정", "", "| 요인 | 변화 | 영향도 | 검증 | 요약 |", "|---|---|---|---|---|"]
+         f"- 원문 대조: 원문 열람 {rnd['metrics'].get('originals_opened', 0)}건 · 수치 대조 {rnd['metrics'].get('number_checked', 0)}건 (불일치 {rnd['metrics'].get('number_mismatch', 0)}) · 기준일 이전 기사 걸러냄 {rnd['metrics'].get('stale', 0)}건",
+         "", "## 1. 요인별 판정", "", "| 요인 | 추세 | 영향도 (브로드컴에 주는 영향) | 검증 | 요약 |", "|---|---|---|---|---|"]
     for f in rnd["factors"]:
         lv = f"{f['level_before']}→**{f['level_after']}**" if f["level_after"] != f["level_before"] else f["level_before"]
         if f.get("level_change_blocked"):
