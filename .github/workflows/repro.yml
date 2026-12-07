@@ -1,0 +1,53 @@
+name: 재현성 시험
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "반복 횟수"
+        default: "3"
+      since:
+        description: "이 날짜 이후 기사로 시험 (YYYY-MM-DD)"
+        default: "2026-12-05"
+      dry_run:
+        description: "시험 모드 (API 호출 안 함)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 재현성 시험 실행
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RUNS: ${{ inputs.runs }}
+          SINCE: ${{ inputs.since }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          TZ: Asia/Seoul
+          PYTHONUNBUFFERED: "1"
+        run: python src/repro.py
+      - name: 결과 커밋
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "newbiz-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data reports
+          git commit -m "재현성 시험 $(TZ=Asia/Seoul date +%F)" || echo "변경 없음"
+          git pull --rebase origin main || true
+          git push
