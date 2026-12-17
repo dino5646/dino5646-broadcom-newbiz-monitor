@@ -9,19 +9,19 @@
 | 모듈 | 파일 | 프로젝트 단계 | 하는 일 |
 |---|---|---|---|
 | ① 수집 | `src/collect.py` | 산업·시장·기술 전망 | 요인별 검색어로 Google News RSS·GDELT에서 기준일 이후 기사 수집 (API 키 불필요) |
-| ② 검증 | `src/verify.py` | 전 단계 | 주장별로 출처 수·신뢰도(1차 출처/주요 언론/기타)와 원문 수치를 대조. 근거가 약한 변화는 `보류` |
+| ② 검증 | `src/verify.py`, `src/content.py` | 전 단계 | 주장별로 출처 신뢰도(1차 출처/주요 언론/기타)와 원문의 수치·게시일을 코드가 대조. 내용은 판정과 다른 회사의 AI(gpt-oss-120b)가 근거 문장을 인용하고, 그 문장이 원문에 있는지 코드가 확인. 근거가 약한 변화는 `보류` |
 | ③ 판정 | `src/judge.py` | 전망 갱신 | 기준선 대비 변화(변화없음·강화·약화·반전·신규)와 영향도 변경 제안 |
 | ④ 연쇄 갱신 | `src/propagate.py` | 기업 분석 → 기회 도출 → 우선순위 | 바뀐 요인 → SWOT·후보·AHP 기준에 전파, AHP 순위 재계산과 가중치 민감도 분석 |
 | ⑤ 기록 | `src/report.py` | — | 회차 보고서(`reports/`), 대시보드 데이터(`docs/data/`), 사람 검토용 GitHub Issue |
 | ⑥ AI 델파이 | `src/delphi.py` | 우선순위 평가 검증 | 기술·재무·규제·고객·반론 5개 관점 패널의 익명 반복 평가, Kendall W 수렴도, AHP·조원 평가와 순위 상관 |
 
-기준선은 `config/baseline.json` 하나에 모여 있습니다(PEST 16개 요인, SWOT, 신사업 후보 4개, AHP 가중치·점수, 출처 신뢰도 목록).
+기준선은 `config/baseline.json` 하나에 모여 있습니다(PEST 16개 요인, SWOT, 신사업 후보 11개, AHP 가중치·점수, 출처 신뢰도 목록).
 각 요인의 `links` 가 어떤 SWOT 항목·후보·AHP 기준에 영향을 주는지 정의합니다.
 
 ## 설치 (처음 한 번)
 
 1. 이 저장소를 GitHub에 올립니다.
-2. **Settings → Secrets and variables → Actions → New repository secret**: `GEMINI_API_KEY` 등록
+2. **Settings → Secrets and variables → Actions → New repository secret**: `GEMINI_API_KEY` 등록 (내용 검증·AI 델파이에는 `GROQ_API_KEY` 도 등록)
    (Google AI Studio 에서 무료 발급, 결제 등록 불필요. 무료 티어는 분당 호출 수가 작아 1회 실행에 수 분 걸림)
 3. (선택) **Variables** 탭에 `GEMINI_MODEL` 등록. 비우면 `gemini-flash-latest` → 안 되면 다음 후보 모델로 자동 전환.
    Claude API를 쓰려면 `GEMINI_API_KEY` 대신 `ANTHROPIC_API_KEY` 를 등록
