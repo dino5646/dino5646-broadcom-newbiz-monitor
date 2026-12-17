@@ -1,0 +1,48 @@
+name: 내용 검증 시험
+
+on:
+  workflow_dispatch:
+    inputs:
+      round:
+        description: "다시 점검할 회차 (YYYY-MM-DD)"
+        default: "2026-12-03"
+      dry_run:
+        description: "시험 모드 (API 호출 안 함)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: repo-write
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: 내용 검증 시험 실행
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          ROUND: ${{ inputs.round }}
+          CONTENT_MAX: "60"
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          TZ: Asia/Seoul
+          PYTHONUNBUFFERED: "1"
+        run: python src/content_audit.py
+      - name: 결과 커밋
+        if: ${{ !inputs.dry_run }}
+        run: |
+          git config user.name "newbiz-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data reports
+          git commit -m "내용 검증 시험 ${{ inputs.round }}" || echo "변경 없음"
+          git pull --rebase origin main || true
+          git push

@@ -85,6 +85,9 @@ def main():
             "number_checked": sum(c.get("number_check") in ("일치", "불일치", "일부불일치") for c in allc),
             "stale": sum(c.get("date_check") == "기준일이전" for c in allc),
             "originals_opened": sum(bool(c.get("originals")) for c in allc),
+            "content_supported": sum(c.get("content_check") == "지지" for c in allc),
+            "content_unsupported": sum(c.get("content_check") == "근거없음" for c in allc),
+            "content_contradicted": sum(c.get("content_check") == "반대" for c in allc),
             "llm_provider": USAGE["provider"], "llm_model": USAGE["model"], "llm_calls": USAGE["calls"], "tokens_in": USAGE["input_tokens"], "tokens_out": USAGE["output_tokens"],
         },
     }
