@@ -1,0 +1,323 @@
+{
+  "round": "2026-12-03",
+  "model": "openai/gpt-oss-120b",
+  "n": 23,
+  "counts": {
+    "근거없음": 6,
+    "지지": 16,
+    "반대": 1
+  },
+  "status_changed": 4,
+  "rows": [
+    {
+      "factor": "P1",
+      "text": "TSMC는 미국 애리조나 공장 투자 확대 등 해외 다각화를 추진하면서도 A14 공정 키트 버전 0.9 도달 및 2nm/A16/A14 로드맵을 발전시키고 있다.",
+      "numbers": [
+        "0.9",
+        "265 Billion",
+        "21,000"
+      ],
+      "status_before": "확인",
+      "number_check": "원문접근불가",
+      "opened": 3,
+      "content_check": "근거없음",
+      "quote": "",
+      "reason": "원문에는 A14 공정 키트 버전 0.9 도달과 265억 달러 규모의 애리조나 투자·21,000 일자리 언급은 있지만 2nm/A16/A14 로드맵에 대한 내용은 없으므로 주장을 전체적으로 뒷받침하지 않는다.",
+      "status_after": "부분확인"
+    },
+    {
+      "factor": "P2",
+      "text": "중국의 국유 데이터센터 스위치 사용 조사에 따른 브로드컴 주가 하락이 보도되었다.",
+      "numbers": [],
+      "status_before": "미확인",
+      "number_check": "수치없음",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Broadcom stock falls as China probes state data center switch usage",
+      "reason": "기사 제목이 중국의 국유 데이터센터 스위치 사용 조사와 그에 따른 브로드컴 주가 하락을 직접 언급하고 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "P3",
+      "text": "새로운 관세 조치에서 대만산 반도체가 제외되거나 협상 카드로 활용되는 동향이 보도되었다.",
+      "numbers": [],
+      "status_before": "부분확인",
+      "number_check": "수치없음",
+      "opened": 3,
+      "content_check": "지지",
+      "quote": "Taiwan's chips sit outside it.",
+      "reason": "새로운 관세 조치에서 대만산 반도체가 별도 프레임워크에 포함돼 관세 대상에서 제외된다는 내용이 원문에 있다.",
+      "status_after": "부분확인"
+    },
+    {
+      "factor": "P4",
+      "text": "미국의 대중국 칩 규제 여파로 텐센트, 알리바바, 바이트댄스 등이 엔비디아 예산을 국내산 칩으로 전환하고 있다.",
+      "numbers": [
+        "2027"
+      ],
+      "status_before": "확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "근거없음",
+      "quote": "",
+      "reason": "원문에 해당 주장이나 2027년 수치를 뒷받침하는 내용이 없음",
+      "status_after": "부분확인"
+    },
+    {
+      "factor": "P4",
+      "text": "미 상무장관이 엔비디아의 중국 칩 수출 및 밀수 의혹 관련 조사로 상원 청문회 출석 및 소환 위협에 직면했다.",
+      "numbers": [],
+      "status_before": "확인",
+      "number_check": "수치없음",
+      "opened": 3,
+      "content_check": "지지",
+      "quote": "US Commerce Secretary Howard Lutnick faces the threat of a Senate subpoena after reportedly refusing to testify before the Senate Banking Committee.",
+      "reason": "원문이 상무장관이 엔비디아 칩 수출 조사와 관련해 상원 소환 위협을 받고 있음을 명시한다.",
+      "status_after": "확인"
+    },
+    {
+      "factor": "P4",
+      "text": "미국의 대중국 칩 제재로 인해 JP모건은 중국의 AI 칩 자급률이 2028년까지 80%에 이를 것으로 전망했다.",
+      "numbers": [
+        "80%",
+        "2028"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "근거없음",
+      "quote": "JPMorgan research estimates that ... Chinese-made chips could meet about 80% of local AI infrastructure demand by 2028",
+      "reason": "인용문이 원문에 없음: 원문이 JP모건이 2028년까지 AI 칩 자급률 80%를 전망한다는 내용을 직접 제시하고 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "P5",
+      "text": "미국의 관세 불확실성과 무역 전환이 대만 반도체 기업들의 생산 다변화 가능성을 높이고 있다.",
+      "numbers": [],
+      "status_before": "부분확인",
+      "number_check": "수치없음",
+      "opened": 3,
+      "content_check": "지지",
+      "quote": "US tariff uncertainty could push Taiwanese firms to diversify production",
+      "reason": "관세 불확실성이 대만 기업들의 생산 다변화를 촉진한다는 내용이 원문에 명시되어 있다.",
+      "status_after": "부분확인"
+    },
+    {
+      "factor": "E1",
+      "text": "무디스는 6대 주요 미국 클라우드 업체의 내년 AI 설비투자가 1조 달러를 상회할 것으로 경고했다.",
+      "numbers": [
+        "$1 Trillion"
+      ],
+      "status_before": "부분확인",
+      "number_check": "원문접근불가",
+      "opened": 2,
+      "content_check": "근거없음",
+      "quote": "A new Moody's report estimates that combined capital expenditures at Amazon, Microsoft, Alphabet, Meta, Oracle and CoreWeave will exceed $1 trillion next year, or approximately NT$32.9 trillion.",
+      "reason": "인용문이 원문에 없음: 원문이 내년 AI 설비투자가 1조 달러를 초과한다고 명시하고 있어 주장과 일치한다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "E1",
+      "text": "마블 테크놀로지는 AI 수요 공포가 아니라고 언급하며 FY2028 매출 전망을 22억 달러 이상으로 상향 조정했다.",
+      "numbers": [
+        "Over $22 Billion"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "근거없음",
+      "quote": "Marvell Raises FY2028 Revenue Outlook to Over $22 Billion, Citing 'Opposite' of AI Demand Fears",
+      "reason": "인용문이 원문에 없음: 원문에서 FY2028 매출 전망을 22억 달러 이상으로 올렸으며 AI 수요 공포와 반대된다고 명시하고 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "E2",
+      "text": "AI 데이터 센터 관련하여 다수의 프로젝트가 전력 공급 문제 등으로 인해 차단되거나 지연되고 있다.",
+      "numbers": [
+        "120",
+        "$198B"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "근거없음",
+      "quote": "",
+      "reason": "제공된 원문 발췌에는 전력 공급 문제 등으로 차단·지연된다는 구체적 내용이 없으며, 수치만 언급됨",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "E3",
+      "text": "아마존이 130억 달러 규모의 전환사채를 발행하면서 AI 인프라 자금 조달에 따른 부채 우려가 부각되었다.",
+      "numbers": [
+        "13 billion",
+        "130억 달러"
+      ],
+      "status_before": "부분확인",
+      "number_check": "원문접근불가",
+      "opened": 2,
+      "content_check": "반대",
+      "quote": "Amazon&#x27;s $13 Billion Convertible Bond Sale Puts AI Debt Load Back in the Spotlight",
+      "reason": "원문에서는 130억 달러가 아니라 13억 달러 규모의 전환사채 발행이라고 명시하고 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "E3",
+      "text": "올해 AI 부채 발행 규모가 3,680억 달러에 달하며 크레딧 시장 전반의 자금 조달 위험이 지속되고 있다.",
+      "numbers": [
+        "$368B",
+        "368B"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "AI debt issuance hits $368B, reshaping credit market dynamics this year",
+      "reason": "원문에 AI 부채 발행 규모가 368억 달러이며 신용 시장 역학을 재구성한다는 내용이 있어 주장과 일치한다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "S1",
+      "text": "알리바바 조사 결과 엔지니어링 격차로 인해 기업의 18%만 AI 에이전트를 프로덕션에 투입하고 있음.",
+      "numbers": [
+        "18%"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Alibaba Cloud's survey of 1,906 respondents found 46% developing or having developed AI agents, but only 18% reporting production deployment.",
+      "reason": "원문에서 18%만 프로덕션에 투입됐다고 명시하고 있어 주장과 일치한다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "S1",
+      "text": "중국 기업의 절반 이상이 내년에 AI 지출을 늘릴 예정이나 51job 조사에 따르면 10곳 중 7곳은 여전히 AI 도입 초기 단계에 머물러 있음.",
+      "numbers": [
+        "51"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Over Half of Chinese Companies to Boost AI Spending Next Year, 51job Survey Finds Seven in Ten Still Stuck in AI&#x27;s &#x27;Shallow End&#x27;",
+      "reason": "원문에 절반 이상 기업이 내년에 AI 지출을 늘릴 예정이며, 10곳 중 7곳이 AI 도입 초기 단계에 머물러 있다는 내용이 명시돼 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "S2",
+      "text": "AI 데이터센터 관련 프로젝트의 차단 및 지연 규모가 확산되고 있다.",
+      "numbers": [
+        "120 Projects, $198B"
+      ],
+      "status_before": "미확인",
+      "number_check": "원문접근불가",
+      "opened": 2,
+      "content_check": "지지",
+      "quote": "AI Data Centers: 120 Projects, $198B Blocked or Delayed",
+      "reason": "원문에 차단·지연된 AI 데이터센터 프로젝트가 120개, 1980억 달러 규모라고 명시돼 있어 주장과 일치한다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "S2",
+      "text": "호주 퀸즈랜드에서 앤트로픽 데이터센터 검토가 일시 중단되었다.",
+      "numbers": [
+        "A$32 Billion"
+      ],
+      "status_before": "확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Queensland paused assessment of the A$32 billion (about $21.2 billion) Western Downs Digital Park, where the company is the anchor tenant.",
+      "reason": "원문에 퀸즈랜드가 A$32 억 규모 데이터센터 검토를 일시 중단했다고 명시되어 있다.",
+      "status_after": "확인"
+    },
+    {
+      "factor": "T1",
+      "text": "브로드컴은 미디어텍, 마블과 함께 삼성과 SK하이닉스로부터 메모리 디자인을 가져오기 위한 커스텀 HBM 베이스 다이 추진에 나서고 있다.",
+      "numbers": [],
+      "status_before": "확인",
+      "number_check": "수치없음",
+      "opened": 2,
+      "content_check": "지지",
+      "quote": "DIGITIMES reported on December 1, 2026, citing unnamed IC-design industry sources, that MediaTek, Marvell and Broadcom were developing memory technology as customers asked for an “ASIC memory architecture.”",
+      "reason": "원문에 Broadcom이 MediaTek, Marvell와 함께 메모리 기술을 개발하고 있다는 내용이 있어 주장과 일치합니다.",
+      "status_after": "확인"
+    },
+    {
+      "factor": "T1",
+      "text": "브로드컴의 AI 칩 매출이 221% 성장을 지속할 수 있는지에 대한 관심과 함께 Q4 FY2026 실적 발표 및 어닝콜이 진행되고 있다.",
+      "numbers": [
+        "221%"
+      ],
+      "status_before": "부분확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Broadcom Q4 FY2026 Earnings Preview: Can AI Chip Revenue Sustain 221% Growth?",
+      "reason": "원문 제목이 AI 칩 매출 221% 성장 지속 여부와 Q4 FY2026 실적 발표·어닝콜을 언급하고 있다.",
+      "status_after": "부분확인"
+    },
+    {
+      "factor": "T2",
+      "text": "마벨 CEO 매트 머피는 AI 고객들이 UALink 대신 이더넷을 선택했다고 밝혔다.",
+      "numbers": [],
+      "status_before": "미확인",
+      "number_check": "수치없음",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Marvell CEO Matt Murphy says AI customers have picked Ethernet over UALink",
+      "reason": "원문에 CEO가 AI 고객들이 UALink 대신 이더넷을 선택했다고 직접 언급하고 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "T2",
+      "text": "서밋 인사이트는 마벨의 광 DSP 비즈니스가 CPO 위협에 직면했다고 경고하며 투자의견을 하향 조정했다.",
+      "numbers": [],
+      "status_before": "미확인",
+      "number_check": "수치없음",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Summit Insights Cuts Marvell to Hold, Warns Optical DSP Business Faces CPO Threat",
+      "reason": "원문에 서밋 인사이트가 마벨의 광 DSP 비즈니스가 CPO 위협에 직면했다고 경고하고 투자 의견을 하향(Hold) 조정했다고 명시되어 있다.",
+      "status_after": "미확인"
+    },
+    {
+      "factor": "T3",
+      "text": "글로벌 DRAM 산업 매출이 3분기에 북미 CSP들의 추가 주문으로 전분기 대비 24.5% 증가했다.",
+      "numbers": [
+        "24.5%"
+      ],
+      "status_before": "확인",
+      "number_check": "원문접근불가",
+      "opened": 1,
+      "content_check": "지지",
+      "quote": "Global DRAM Industry Revenue Rises 24.5% QoQ in 3Q26, Driven by Additional Orders from North American CSPs, Says TrendForce Research Report",
+      "reason": "원문에 3분기 매출이 전분기 대비 24.5% 증가했고, 이는 북미 CSP들의 추가 주문 때문이라고 명시되어 있다.",
+      "status_after": "확인"
+    },
+    {
+      "factor": "T3",
+      "text": "AI 인프라 수요가 지속되면서 메모리 칩 붐이 이어지고 공급 부족 상황이 지속되고 있다.",
+      "numbers": [],
+      "status_before": "확인",
+      "number_check": "수치없음",
+      "opened": 2,
+      "content_check": "지지",
+      "quote": "AI infrastructure demand is expected to remain strong into 2027 as server shipments and custom-chip use expand, while shortages in memory, packaging capacity and electricity constrain the buildout.",
+      "reason": "AI 인프라 수요가 지속되고 메모리 칩 공급 부족이 계속된다는 내용이 원문에 명시돼 있다.",
+      "status_after": "확인"
+    },
+    {
+      "factor": "T4",
+      "text": "AWS와 엔비디아, 그리고 세레브라스 등 주요 기업들이 AI 추론 시장을 겨냥한 신제품(Trainium3SR 등) 출시와 파트너십(Cerebras-NVIDIA 추론 협력)을 본격화하고 있다.",
+      "numbers": [],
+      "status_before": "확인",
+      "number_check": "수치없음",
+      "opened": 2,
+      "content_check": "지지",
+      "quote": "Notably, on the same day AWS unveiled Trainium3SR, NVIDIA announced a multiyear strategic partnership with Cerebras to accelerate AI inference.",
+      "reason": "두 기사 모두 AWS의 Trainium3SR 출시와 NVIDIA와 Cerebras의 파트너십을 언급하고 있어 주장과 일치합니다.",
+      "status_after": "확인"
+    }
+  ]
+}
